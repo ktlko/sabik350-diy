@@ -51,7 +51,7 @@ C1, C2 = 100 nF next to each sensor. No extra I²C pull-ups.
 
 | Ref | Qty | Part | Note |
 |---|---|---|---|
-| S1, S2 | 2 | **Sensirion SDP810-125Pa** (digital, tube ports) | hand-solder only, **no reflow** |
+| S1, S2 | 2 | **Sensirion SDP810-125Pa** (digital, tube ports) – [SOS electronic](https://www.soselectronic.com/sk-sk/products/sensirion/sdp810-125pa-1-232972) | hand-solder only, **no reflow** |
 | C1, C2 | 2 | 100 nF X7R 0805 | |
 | R1 | 1 | 1 kΩ 0805 | DETECT |
 | J1, J2 | 1+1 | v1: JST **B4B-XH-A** + **B3B-XH-A**; v2: 1×4 and 1×3 female header 2.54 mm | |

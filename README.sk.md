@@ -40,7 +40,7 @@ Jedno ESP32 (esp32dev) robí Modbus aj emuláciu VOC. Klon ServoFlow nepotrebuje
 1. Prečítaj si bezpečnostné upozornenia nižšie.
 2. Len Modbus + Home Assistant: [esphome/README.sk.md](esphome/README.sk.md) (časť VOC sa dá vynechať).
 3. Klon VOC: [voc/README.sk.md](voc/README.sk.md).
-4. Klon ServoFlow: [servoflow/README.sk.md](servoflow/README.sk.md).
+4. Klon ServoFlow: [servoflow/README.sk.md](servoflow/README.sk.md) – tam je zoznam súčiastok; snímač 2× Sensirion SDP810-125Pa napr. zo [SOS electronic](https://www.soselectronic.com/sk-sk/products/sensirion/sdp810-125pa-1-232972).
 5. Karta a automatizácie: [home-assistant/README.sk.md](home-assistant/README.sk.md).
 
 Podrobné pracovné poznámky sú pri každej časti v súboroch `*.sk.md`.

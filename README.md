@@ -42,7 +42,7 @@ One ESP32 (esp32dev) does both Modbus and VOC emulation. The ServoFlow clone nee
 1. Read the safety notes below.
 2. Modbus + Home Assistant only: [esphome/README.md](esphome/README.md) (the VOC part can be removed).
 3. VOC clone: [voc/README.md](voc/README.md).
-4. ServoFlow clone: [servoflow/README.md](servoflow/README.md).
+4. ServoFlow clone: [servoflow/README.md](servoflow/README.md) – parts list there; sensor 2× Sensirion SDP810-125Pa e.g. from [SOS electronic](https://www.soselectronic.com/sk-sk/products/sensirion/sdp810-125pa-1-232972).
 5. Card and automations: [home-assistant/README.md](home-assistant/README.md).
 
 Detailed working notes (Slovak) are kept next to each part as `*.sk.md`. YAML comments are in Slovak; entity names are English.

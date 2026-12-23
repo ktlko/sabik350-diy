@@ -51,7 +51,7 @@ C1, C2 = 100 nF pri každom snímači. Pull-upy na I²C nepridávať.
 
 | Ozn. | Ks | Súčiastka | Pozn. |
 |---|---|---|---|
-| S1, S2 | 2 | **Sensirion SDP810-125Pa** (digitálny, prípojky na hadičky) | len ručné spájkovanie, **nie reflow** |
+| S1, S2 | 2 | **Sensirion SDP810-125Pa** (digitálny, prípojky na hadičky) – [SOS electronic](https://www.soselectronic.com/sk-sk/products/sensirion/sdp810-125pa-1-232972) | len ručné spájkovanie, **nie reflow** |
 | C1, C2 | 2 | 100 nF X7R 0805 | |
 | R1 | 1 | 1 kΩ 0805 | DETECT |
 | J1, J2 | 1+1 | v1: JST **B4B-XH-A** + **B3B-XH-A**; v2: dutinková lišta 1×4 a 1×3, 2,54 mm | |
