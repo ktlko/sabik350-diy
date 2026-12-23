@@ -4,6 +4,8 @@
 
 Doplnky s otvoreným kódom pre rekuperačnú jednotku **S&P SABIK 350**. Všetko tu beží na skutočnej jednotke v rodinnom dome od decembra 2026.
 
+[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=kotelino&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/kotelino)
+
 | Časť | Čo robí | Stav |
 |---|---|---|
 | [Klon ServoFlow](servoflow/) | Nahrádza modul **SABIK-NEMBUS-SF** (Pluggit ASP-SF ServoFlow) malou doskou s dvomi snímačmi **Sensirion SDP810-125Pa**. Jednotka meria skutočný prietok v m³/h a vyrovnáva prívod a odťah. | **Doska v1 (na káble) postavená a funkčná.** v2 (zásuvný pásik) navrhnutá, **neotestovaná**. |
@@ -49,6 +51,12 @@ Podrobné pracovné poznámky sú pri každej časti v súboroch `*.sk.md`.
 - **Nikdy nezapisuj do Modbus registrov, ktoré nie sú v manuáli výrobcu.** Mnohé nedokumentované holding registre vyzerajú ako výrobné a kalibračné nastavenia. Tento firmvér nedokumentované registre iba *číta*.
 - Neoficiálny komunitný projekt, **bez spojenia s S&P (Soler & Palau) ani Pluggit**. Názvy výrobkov slúžia len na opis kompatibility. Úpravy môžu ovplyvniť záruku. Na vlastné riziko.
 - Hodnoty označené *odhad* sú odvodené z pozorovania, nie z dokumentácie.
+
+## Podpora
+
+Ak ti projekt ušetril peniaze alebo čas, môžeš podporiť ďalšiu prácu:
+
+[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=kotelino&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/kotelino)
 
 ## Licencia
 
