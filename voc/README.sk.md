@@ -31,6 +31,12 @@ Príslušenstvo VOC pre SABIK je snímač **ams iAQ-Core P** na I²C konektore h
 I²C je 3,3 V, prevodník úrovní netreba. Pull-upy sú na hlavnej doske, nepridávaj žiadne.
 **Pred zapojením si svoju dosku zmeraj.** Ak by SDA/SCL mali 5 V, použi prevodník úrovní.
 
+## Súčiastky
+
+- Modul ENS160 + AHT21 (I²C, 0x53 + 0x38) – použili sme [tento z Allegra](https://allegro.sk/produkt/senzor-cn-int-ens160-aht21-496bcc20-9f4a-4f70-9f79-5c7b54ca1bd0?offerId=19103503066)
+- Vývojová doska ESP32 a prevodník RS485 – pozri [../esphome/README.sk.md](../esphome/README.sk.md#hardvér)
+- 4-žilový kábel ku konektoru VOC (30), do ~1 m
+
 ## Zapojenie
 
 ```

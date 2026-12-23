@@ -15,7 +15,7 @@ Tested with ESPHome 2026.x, framework esp-idf, board `esp32dev`.
 | GPIO4 | DE + RE (flow control) |
 | 3V3 / GND | VCC / GND |
 
-Parts, e.g.: [ESP32-DevKitC 38pin](https://www.drotik-elektro.sk/arduino-platforma/51547-vyvojova-doska-esp32-devkitc-38pin-micro-usb.html) and [TTL to RS485 converter (MAX485)](https://www.drotik-elektro.sk/arduino-platforma/985-prevodnik-ttl-na-rs485.html) (Drotik Elektro). ENS160 + AHT21 module for the VOC clone: not available at Drotik or SOS electronic.
+Parts, e.g.: [ESP32-DevKitC 38pin](https://www.drotik-elektro.sk/arduino-platforma/51547-vyvojova-doska-esp32-devkitc-38pin-micro-usb.html) and [TTL to RS485 converter (MAX485)](https://www.drotik-elektro.sk/arduino-platforma/985-prevodnik-ttl-na-rs485.html) (Drotik Elektro). ENS160 + AHT21 module for the VOC clone: we used [this one from Allegro](https://allegro.sk/produkt/senzor-cn-int-ens160-aht21-496bcc20-9f4a-4f70-9f79-5c7b54ca1bd0?offerId=19103503066).
 
 RS485 A/B → the unit's **COMM** terminal (Modbus RTU, terminals D1/D0 – check A/B against your manual). Bus settings used: **19200 baud, 8E1, slave address 1** (unit defaults).
 

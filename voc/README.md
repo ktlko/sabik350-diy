@@ -31,6 +31,12 @@ The SABIK VOC accessory is an **ams iAQ-Core P** sensor on an I²C connector of 
 I²C is 3.3 V, no level shifter needed. Pull-ups are on the main board – do not add any.
 **Measure your board before connecting.** If SDA/SCL show 5 V, use a level shifter.
 
+## Parts
+
+- ENS160 + AHT21 module (I²C, 0x53 + 0x38) – we used [this one from Allegro](https://allegro.sk/produkt/senzor-cn-int-ens160-aht21-496bcc20-9f4a-4f70-9f79-5c7b54ca1bd0?offerId=19103503066)
+- ESP32 dev board and RS485 converter – see [../esphome/README.md](../esphome/README.md#hardware)
+- 4-wire cable to the VOC connector (30), ≤ ~1 m
+
 ## Wiring
 
 ```
