@@ -1,0 +1,176 @@
+# Rekuperácia SABIK 350 – letný režim (19.12.2026)
+# Umiestnenie v HA: /config/packages/rekuperacia_leto.yaml. Sezóna 1.4.–31.10.
+automation:
+  - id: rekuperacia_leto_zapnutie
+    alias: Rekuperácia – letný režim zapnúť
+    description: Okno otvorené 5 min a vonku chladnejšie – vypne prívodný ventilátor (Summer Mode).
+    mode: single
+    triggers:
+      - trigger: template
+        value_template: &leto_ano >-
+          {% set dnu = states('sensor.YOUR_INDOOR_TEMPERATURE') | float(none) %}
+          {% set von = states('sensor.YOUR_OUTDOOR_TEMPERATURE') | float(none) %}
+          {{ 4 <= now().month <= 10
+             and dnu is not none and von is not none
+             and is_state('binary_sensor.YOUR_ANY_WINDOW_OPEN', 'on')
+             and dnu > 23 and von > 14 and dnu - von >= 2
+             and ['climate.YOUR_AC_1', 'climate.YOUR_AC_2',
+                  'climate.YOUR_AC_3', 'climate.YOUR_AC_4']
+                 | reject('is_state', ['off', 'unavailable', 'unknown']) | list | count == 0 }}
+        for: "00:05:00"
+      - trigger: homeassistant
+        event: start
+    conditions:
+      - condition: template
+        value_template: *leto_ano
+      - condition: state
+        entity_id: switch.sabik_350_summer_mode
+        state: "off"
+    actions:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.sabik_350_summer_mode
+
+  - id: rekuperacia_leto_vypnutie
+    alias: Rekuperácia – letný režim vypnúť
+    description: Okná zatvorené, vonku teplo alebo príliš chladno, v dome už chladno, alebo beží klíma.
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.YOUR_ANY_WINDOW_OPEN
+        to: "off"
+        for: "00:02:00"
+      - trigger: template
+        value_template: >-
+          {% set dnu = states('sensor.YOUR_INDOOR_TEMPERATURE') | float(none) %}
+          {% set von = states('sensor.YOUR_OUTDOOR_TEMPERATURE') | float(none) %}
+          {{ dnu is not none and von is not none and (von >= dnu or von < 13.5 or dnu < 21.5) }}
+        for: "00:05:00"
+      - trigger: state
+        entity_id:
+          - climate.YOUR_AC_1
+          - climate.YOUR_AC_2
+          - climate.YOUR_AC_3
+          - climate.YOUR_AC_4
+        from: "off"
+        not_to: [unavailable, unknown]
+        for: "00:01:00"
+      - trigger: homeassistant
+        event: start
+    conditions:
+      - condition: state
+        entity_id: switch.sabik_350_summer_mode
+        state: "on"
+      # po štarte HA vypni len vtedy, keď sú okná naozaj zatvorené
+      - condition: template
+        value_template: "{{ trigger.platform != 'homeassistant' or is_state('binary_sensor.YOUR_ANY_WINDOW_OPEN', 'off') }}"
+    actions:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.sabik_350_summer_mode
+
+  - id: rekuperacia_leto_nocne_chladenie
+    alias: Rekuperácia – nočné chladenie cez by-pass
+    description: V noci pri otvorenom by-passe zvýši nízky stupeň na stredný, po zatvorení ho vráti. O konci noci rozhoduje Night Mode v ESP.
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id: sensor.sabik_350_bypass_damper_position
+        to: Open
+        for: "00:05:00"
+        id: otvoreny
+      - trigger: state
+        entity_id: sensor.sabik_350_bypass_damper_position
+        to: Closed
+        for: "00:05:00"
+        id: zatvoreny
+      # by-pass otvorený už pred začiatkom noci
+      - trigger: state
+        entity_id: select.sabik_350_selected_airflow
+        to: Manual (low airflow)
+        for: "00:02:00"
+        id: otvoreny
+    conditions:
+      - condition: template
+        value_template: >-
+          {% set a = states('number.sabik_350_night_start_hour') | int(22) %}
+          {% set b = states('number.sabik_350_night_end_hour') | int(7) %}
+          {% set h = now().hour %}
+          {{ 4 <= now().month <= 10
+             and is_state('switch.sabik_350_night_mode', 'on')
+             and ((a <= h < b) if a <= b else (h >= a or h < b)) }}
+    actions:
+      - choose:
+          - conditions:
+              - condition: trigger
+                id: otvoreny
+              - condition: state
+                entity_id: sensor.sabik_350_bypass_damper_position
+                state: Open
+              - condition: state
+                entity_id: binary_sensor.YOUR_ANY_WINDOW_OPEN
+                state: "off"
+              - condition: state
+                entity_id: select.sabik_350_selected_airflow
+                state: Manual (low airflow)
+            sequence:
+              - action: select.select_option
+                target:
+                  entity_id: select.sabik_350_selected_airflow
+                data:
+                  option: Manual (medium airflow)
+          - conditions:
+              - condition: trigger
+                id: zatvoreny
+              - condition: state
+                entity_id: select.sabik_350_selected_airflow
+                state: Manual (medium airflow)
+            sequence:
+              - action: select.select_option
+                target:
+                  entity_id: select.sabik_350_selected_airflow
+                data:
+                  option: Manual (low airflow)
+
+  - id: rekuperacia_leto_oznamenia
+    alias: Rekuperácia – oznámenia letný režim a by-pass
+    description: Správa na mobil. Od 22:00 do 7:00 príde potichu.
+    mode: queued
+    triggers:
+      - trigger: state
+        entity_id: switch.sabik_350_summer_mode
+        from: "off"
+        to: "on"
+        id: "Letný režim zapnutý"
+      - trigger: state
+        entity_id: switch.sabik_350_summer_mode
+        from: "on"
+        to: "off"
+        id: "Letný režim vypnutý"
+      - trigger: state
+        entity_id: sensor.sabik_350_bypass_damper_position
+        from: Closed
+        to: Open
+        for: "00:05:00"
+        id: "By-pass otvorený, chladný vzduch ide rovno dnu"
+      - trigger: state
+        entity_id: sensor.sabik_350_bypass_damper_position
+        from: Open
+        to: Closed
+        for: "00:05:00"
+        id: "By-pass zatvorený"
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.entity_id.startswith('switch.') or 4 <= now().month <= 10 }}"
+    actions:
+      - action: notify.mobile_app_YOUR_PHONE
+        data:
+          title: "🌬️ Rekuperácia"
+          message: >-
+            {{ trigger.id }}. Vonku {{ states('sensor.YOUR_OUTDOOR_TEMPERATURE') }} °C,
+            dnu {{ states('sensor.YOUR_INDOOR_TEMPERATURE') }} °C.
+            {%- if is_state('binary_sensor.YOUR_ANY_WINDOW_OPEN', 'on') %} Otvorené: {{ state_attr('binary_sensor.YOUR_ANY_WINDOW_OPEN', 'otvorene') }}.{% endif %}
+          data:
+            tag: "{{ 'rekuperacia_leto' if trigger.entity_id.startswith('switch.') else 'rekuperacia_bypass' }}"
+            push:
+              interruption-level: "{{ 'active' if 7 <= now().hour < 22 else 'passive' }}"

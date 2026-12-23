@@ -1,0 +1,175 @@
+# Klon SABIK-VOC: ESP32-C3 + ENS160 (+ AHT21) sa voči doske rekuperácie tvári
+# ako ams iAQ-Core P (I2C slave 0x5A).
+# Potrebuje iaq_core_emu.h v tom istom priečinku (/config/esphome/).
+#
+# Zapojenie:
+#   Doska rekuperácie, konektor (12), 4 piny, PINOUT EŠTE NEOVERENÝ (fotka/meranie):
+#     GPIO5 = SCL    GPIO4 = SDA    GND = GND
+#     3,3 V z konektora (12) zatiaľ NEPRIPÁJAŤ. ESP napájaj z USB (WiFi berie až ~300 mA).
+#   Modul ENS160+AHT21 (vlastná I2C zbernica, ESP je master):
+#     GPIO6 = SDA    GPIO7 = SCL    3V3 = VIN    GND = GND
+#
+# Logika:
+#   eCO2 z ENS160 (400..65000 ppm) -> orezané na 450..2000 ppm (rozsah iAQ-Core)
+#   TVOC z ENS160 (ppb)            -> orezané na 125..600 ppb
+#   ENS160 sa po zapnutí zahrieva (~3 min). Dovtedy sa posiela stav 0x10 RUNIN.
+#   Prepínač "Ručný režim" posiela pevné eCO2 z čísla "Ručné eCO2" (na test reakcie
+#   rekuperácie: prah potenciometra 35, výrobne 1700 ppm).
+# TESTOVACÍ firmware, len pod dohľadom.
+
+substitutions:
+  name: voc-emu
+  friendly_name: "VOC emulator SABIK"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  includes:
+    - iaq_core_emu.h
+  on_boot:
+    priority: -100
+    then:
+      - lambda: 'iaqemu::begin(4, 5);'
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: arduino
+
+logger:
+  level: INFO
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "${name}"
+
+captive_portal:
+
+i2c:
+  id: bus_ens
+  sda: GPIO6
+  scl: GPIO7
+  frequency: 100kHz
+  scan: true
+
+switch:
+  - platform: template
+    name: "Ručný režim"
+    id: rucne
+    icon: "mdi:hand-back-right"
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_turn_on:
+      - script.execute: posli
+    on_turn_off:
+      - script.execute: posli
+
+number:
+  - platform: template
+    name: "Ručné eCO2"
+    id: rucne_co2
+    icon: "mdi:molecule-co2"
+    unit_of_measurement: ppm
+    min_value: 450
+    max_value: 2000
+    step: 10
+    initial_value: 800
+    optimistic: true
+    restore_value: true
+    on_value:
+      - script.execute: posli
+
+script:
+  - id: posli
+    mode: queued
+    then:
+      - lambda: |-
+          float co2 = id(eco2).state, tvoc = id(tvoc_ens).state;
+          uint8_t st = 0x00;
+          if (id(rucne).state) {
+            co2 = id(rucne_co2).state;
+            if (isnan(tvoc)) tvoc = 125;
+          } else if (isnan(co2) || isnan(tvoc)) {
+            co2 = 450; tvoc = 125; st = 0x10;           // RUNIN: ENS160 ešte nemeria
+          }
+          if (co2 < 450) co2 = 450;
+          if (co2 > 2000) co2 = 2000;
+          // odpor senzora: iAQ-Core ho počíta interne, doska ho asi nečíta -> orientačná hodnota
+          uint32_t res = (uint32_t) (250000.0f * 450.0f / co2);
+          iaqemu::set_values((int) lroundf(co2), st, res, (int) lroundf(tvoc));
+          id(posielane_co2).publish_state(co2);
+          id(posielany_stav).publish_state(st == 0 ? "OK (0x00)" : "zahrievanie (0x10)");
+
+sensor:
+  - platform: aht10
+    variant: AHT20
+    i2c_id: bus_ens
+    temperature:
+      name: "Teplota AHT21"
+      id: aht_t
+    humidity:
+      name: "Vlhkosť AHT21"
+      id: aht_h
+    update_interval: 10s
+
+  - platform: ens160_i2c
+    i2c_id: bus_ens
+    address: 0x53
+    update_interval: 10s
+    eco2:
+      name: "eCO2 ENS160"
+      id: eco2
+      on_value:
+        - script.execute: posli
+    tvoc:
+      name: "TVOC ENS160"
+      id: tvoc_ens
+    aqi:
+      name: "AQI ENS160"
+    compensation:
+      temperature: aht_t
+      humidity: aht_h
+
+  - platform: template
+    name: "Posielané eCO2 doske"
+    id: posielane_co2
+    icon: "mdi:export"
+    unit_of_measurement: ppm
+    accuracy_decimals: 0
+    update_interval: never
+
+  - platform: template
+    name: "Čítania doskou za 30 s"
+    icon: "mdi:counter"
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: 'return iaqemu::take_reads();'
+
+  - platform: template
+    name: "Hrany I2C za 30 s"
+    icon: "mdi:sine-wave"
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: 'return iaqemu::take_isr();'
+
+text_sensor:
+  - platform: template
+    name: "Posielaný stav"
+    id: posielany_stav
+    icon: "mdi:information"
+    update_interval: never
+  - platform: template
+    name: "Diagnostika I2C"
+    icon: "mdi:pin"
+    update_interval: 5s
+    lambda: 'return iaqemu::diag_str();'

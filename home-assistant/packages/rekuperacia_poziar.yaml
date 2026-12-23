@@ -1,0 +1,162 @@
+# Rekuperácia SABIK 350 – zastavenie pri dyme (19.12.2026)
+# Umiestnenie v HA: /config/packages/rekuperacia_poziar.yaml
+# Hlásičov sa nedotýka, iba číta ich stav. Kritické upozornenia posielajú pôvodné automatizácie.
+# Test bez hlásičov: zapnúť input_boolean.rekuperacia_stop_poziar, vypnutím sa vetranie obnoví.
+input_boolean:
+  rekuperacia_stop_poziar:
+    name: Rekuperácia – stop pri požiari
+    icon: mdi:fire-alert
+
+automation:
+  - id: rekuperacia_poziar_dym
+    alias: Rekuperácia – požiar, dym zistený
+    description: Dym z ktoréhokoľvek hlásiča zapne stop rekuperácie. Sám sa nezruší.
+    mode: single
+    max_exceeded: silent
+    triggers:
+      - trigger: state
+        entity_id:
+          - binary_sensor.YOUR_SMOKE_DETECTOR_1
+          - binary_sensor.YOUR_SMOKE_DETECTOR_2
+        to: "on"
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.rekuperacia_stop_poziar
+
+  - id: rekuperacia_poziar_drzat
+    alias: Rekuperácia – požiar, držať zastavenú
+    description: Kým platí stop, zapína Snooze vždy, keď jednotka nie je v Snooze (Snooze trvá najviac 1 h).
+    mode: single
+    max_exceeded: silent
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.rekuperacia_stop_poziar
+        to: "on"
+      - trigger: state
+        entity_id: sensor.sabik_350_actual_working_mode
+        to:
+      - trigger: homeassistant
+        event: start
+      - trigger: time_pattern
+        minutes: "/1"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.rekuperacia_stop_poziar
+        state: "on"
+      - condition: template
+        value_template: "{{ not is_state('sensor.sabik_350_actual_working_mode', 'Snooze') }}"
+    actions:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.sabik_350_snooze_mode_1h
+
+  - id: rekuperacia_poziar_kontrola
+    alias: Rekuperácia – požiar, kontrola zastavenia
+    description: Po 90 s overí otáčky oboch ventilátorov.
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.rekuperacia_stop_poziar
+        to: "on"
+        for: "00:01:30"
+    actions:
+      - if:
+          - condition: template
+            value_template: >-
+              {{ states('sensor.sabik_350_rpm_supply_motor') | float(9999) < 100
+                 and states('sensor.sabik_350_rpm_extract_motor') | float(9999) < 100 }}
+        then:
+          - action: notify.mobile_app_YOUR_PHONE
+            data:
+              title: Rekuperácia je zastavená
+              message: Ventilátory stoja. Ostanú stáť, kým vetranie neobnovíš.
+              data:
+                tag: rekuperacia_poziar
+                push:
+                  interruption-level: passive
+                actions:
+                  - action: REKUPERACIA_OBNOVIT
+                    title: Obnoviť vetranie
+        else:
+          - action: notify.mobile_app_YOUR_PHONE
+            data:
+              title: Rekuperácia sa NEZASTAVILA
+              message: Ventilátory bežia alebo ESP neodpovedá. Vypni jednotku ističom, ak je to bezpečné.
+              data:
+                tag: rekuperacia_poziar
+                push:
+                  interruption-level: time-sensitive
+
+  - id: rekuperacia_poziar_tlacidlo
+    alias: Rekuperácia – požiar, obnoviť z mobilu
+    description: Tlačidlo v upozornení. Kým hlásič hlási dym, obnovenie odmietne.
+    mode: single
+    triggers:
+      - trigger: event
+        event_type: mobile_app_notification_action
+        event_data:
+          action: REKUPERACIA_OBNOVIT
+    actions:
+      - if:
+          - condition: or
+            conditions:
+              - condition: state
+                entity_id: binary_sensor.YOUR_SMOKE_DETECTOR_1
+                state: "on"
+              - condition: state
+                entity_id: binary_sensor.YOUR_SMOKE_DETECTOR_2
+                state: "on"
+        then:
+          - action: notify.mobile_app_YOUR_PHONE
+            data:
+              title: Vetranie ostáva vypnuté
+              message: Hlásič stále hlási dym.
+              data:
+                tag: rekuperacia_poziar
+                actions:
+                  - action: REKUPERACIA_OBNOVIT
+                    title: Obnoviť vetranie
+        else:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.rekuperacia_stop_poziar
+
+  - id: rekuperacia_poziar_obnovenie
+    alias: Rekuperácia – požiar, obnoviť vetranie
+    description: Po zrušení stopu vypne Snooze. Jednotka sa vráti do predošlého režimu.
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.rekuperacia_stop_poziar
+        from: "on"
+        to: "off"
+    actions:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.sabik_350_snooze_mode_1h
+
+  - id: rekuperacia_poziar_pripomienka
+    alias: Rekuperácia – požiar, pripomienka
+    description: Každú hodinu ticho pripomenie, že vetranie stojí.
+    mode: single
+    triggers:
+      - trigger: time_pattern
+        minutes: 0
+    conditions:
+      - condition: state
+        entity_id: input_boolean.rekuperacia_stop_poziar
+        state: "on"
+        for: "00:30:00"
+    actions:
+      - action: notify.mobile_app_YOUR_PHONE
+        data:
+          title: Rekuperácia stále stojí
+          message: Bola zastavená kvôli dymu. Keď je doma v poriadku, obnov vetranie.
+          data:
+            tag: rekuperacia_poziar
+            push:
+              interruption-level: passive
+            actions:
+              - action: REKUPERACIA_OBNOVIT
+                title: Obnoviť vetranie

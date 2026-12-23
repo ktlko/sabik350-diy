@@ -1,0 +1,1256 @@
+# Sabik 350 – ESPHome (Modbus RTU, mapa registrov podľa Ins_SABIK_SABIK-E_en.pdf, kap. 9)
+# ESPHome adresa = adresa z PDF - 1 (napr. coil 10 -> 9, 30026 -> 25, 40133 -> 132)
+# Zapojenie klonu SABIK-VOC (ENS160+AHT21, piny 21/22 a 25/26): pozri ../voc/README.md
+
+esphome:
+  name: sabik350
+  friendly_name: SABIK 350
+  # --- klon SABIK-VOC: ESP sa doske tvári ako iAQ-Core P (0x5A), meria ENS160 ---
+  includes:
+    - iaq_core_emu.h
+  on_boot:
+    priority: -100
+    then:
+      - lambda: 'iaqemu::begin(25, 26);'   # GPIO25 = SDA, GPIO26 = SCL -> konektor VOC (12)
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO            # DEBUG zahlcuje log každým Modbus rámcom
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  min_auth_mode: WPA2
+
+ota:
+  platform: esphome
+  password: !secret ota_password
+
+# po 10 neúspešných štartoch ESP nabehne len s WiFi a OTA, aby sa dal nahrať opravený firmvér
+safe_mode:
+
+api:
+  encryption:
+    key: !secret api_key
+
+web_server:
+  port: 80
+  version: 3
+
+time:
+  - platform: homeassistant
+    id: ha_time
+    on_time:
+      # každý deň o 3:00 zosynchronizuj hodiny jednotky (týždenné programy idú podľa nich)
+      - seconds: 0
+        minutes: 0
+        hours: 3
+        then:
+          - button.press: sync_clock
+      # nočný / dovolenkový režim (ako Night/Holiday schedule v appke)
+      - seconds: 0
+        then:
+          - script.execute: apply_schedule
+
+# --- klon SABIK-VOC: modul ENS160+AHT21 (ESP je master) ---
+i2c:
+  id: bus_voc
+  sda: GPIO21
+  scl: GPIO22
+  frequency: 50kHz       # nižšia frekvencia = väčšia rezerva pri dlhšom kábli ku snímaču
+  scan: true
+
+uart:
+  id: modbus_uart
+  tx_pin: GPIO16
+  rx_pin: GPIO17
+  baud_rate: 19200
+  parity: EVEN
+  stop_bits: 1
+
+modbus:
+  - id: hub1
+    uart_id: modbus_uart
+    flow_control_pin: GPIO4
+
+modbus_controller:
+  - id: sabik
+    address: 1
+    modbus_id: hub1
+    command_throttle: 200ms
+    update_interval: 15s
+    setup_priority: -10
+
+globals:
+  - id: filter_alarm_since_ts      # kedy sa rozsvietil filter alarm (jednotka sa zastaví po 60 dňoch)
+    type: int64_t
+    restore_value: yes
+    initial_value: '0'
+  - id: saved_airflow              # režim pred nočným/dovolenkovým režimom
+    type: int
+    restore_value: yes
+    initial_value: '-1'
+  - id: airflow_target             # ručný stupeň, ktorý má jednotka naozaj držať (0..2)
+    type: int
+    restore_value: no
+    initial_value: '-1'
+  - id: schedule_active            # 0 = nič, 1 = noc, 2 = dovolenka
+    type: int
+    restore_value: yes
+    initial_value: '0'
+
+script:
+  # Jednotka pri odchode z Auto prvý zápis do 40133 ignoruje a prepne na High (overené 19.12.2026).
+  # Preto stupeň zapíšeme znova a skontrolujeme, či ho naozaj drží.
+  - id: potvrd_prietok
+    mode: restart
+    then:
+      - delay: 4s
+      - repeat:
+          count: 4
+          then:
+            - if:
+                condition:
+                  # prvýkrát vždy, potom už len keď ostala visieť na High (aby sme neprebili Auto/Boost)
+                  lambda: |-
+                    int m = (int) id(actual_working_mode_raw).state, t = id(airflow_target);
+                    return iteration == 0 ? m != t + 1 : (m == 3 && t != 2);
+                then:
+                  - lambda: |-
+                      std::vector<uint16_t> v = {(uint16_t) id(airflow_target)};
+                      auto cmd = modbus_controller::ModbusCommandItem::create_write_multiple_command(id(sabik), 132, 1, v);
+                      id(sabik)->queue_command(cmd);
+            - delay: 1s
+            - component.update: sabik
+            - delay: 7s
+  - id: voc_posli
+    mode: queued
+    then:
+      - lambda: |-
+          float co2 = id(voc_co2).state, tvoc = id(voc_tvoc).state;
+          uint8_t st = 0x00;
+          if (isnan(tvoc)) tvoc = 125;
+          if (isnan(co2)) { co2 = 450; st = 0x10; }      // RUNIN, kým ENS160 nedáva hodnoty (3 min, prvý rozbeh ~1 h)
+          if (co2 < 450) co2 = 450;
+          if (co2 > 2000) co2 = 2000;
+          uint32_t res = (uint32_t) (250000.0f * 450.0f / co2);  // orientačná hodnota
+          iaqemu::set_values((int) lroundf(co2), st, res, (int) lroundf(tvoc));
+          id(voc_posielane).publish_state(co2);
+          id(voc_stav).publish_state(st == 0 ? "OK (0x00)" : "zahrievanie (0x10)");
+  - id: apply_schedule
+    mode: single
+    then:
+      - lambda: |-
+          auto now = id(ha_time).now();
+          if (!now.is_valid()) return;
+          int want = 0;
+          if (id(holiday_mode).state) {
+            want = 2;
+          } else if (id(night_mode).state) {
+            int h = now.hour, a = (int) id(night_start).state, b = (int) id(night_end).state;
+            bool in = (a <= b) ? (h >= a && h < b) : (h >= a || h < b);   // cez polnoc
+            if (in) want = 1;
+          }
+          int cur = id(schedule_active);
+          if (want == cur) return;
+          auto call = id(selected_airflow_select).make_call();
+          if (cur == 0 && want != 0) {
+            // ulož aktuálny režim a prepni na nízky
+            auto idx = id(selected_airflow_select).active_index();
+            // v Auto vždy ulož Auto (index 3), aj keby register hlásil neznámu hodnotu
+            id(saved_airflow) = id(auto_mode_switch).state ? 3 : (idx.has_value() ? (int) idx.value() : -1);
+            call.set_index(want == 2 ? 0 : (int) id(night_airflow).active_index().value_or(0));
+            call.perform();
+          } else if (cur != 0 && want == 0) {
+            // obnov pôvodný režim
+            if (id(saved_airflow) >= 0) { call.set_index(id(saved_airflow)); call.perform(); }
+            id(saved_airflow) = -1;
+          } else {
+            call.set_index(want == 2 ? 0 : (int) id(night_airflow).active_index().value_or(0));
+            call.perform();
+          }
+          id(schedule_active) = want;
+
+# ---------------------------------------------------------------- SENSORY
+sensor:
+  # --- klon SABIK-VOC ---
+  # modul ENS160 + AHT21 (AHT21 dodáva teplotu/vlhkosť na kompenzáciu ENS160)
+  - platform: aht10
+    variant: AHT20
+    i2c_id: bus_voc
+    update_interval: 10s
+    temperature:
+      name: "VOC teplota AHT21"
+      id: voc_t
+      filters:
+        - offset: -4.3       # podľa termostatu Pracovňa 18.12.2026 (28,3 -> 24,0 °C), merané na stole
+    humidity:
+      name: "VOC vlhkost AHT21"
+      id: voc_h
+      filters:
+        - offset: -13.3      # podľa termostatu Pracovňa 18.12.2026 (58,3 -> 45 %), merané na stole
+        - clamp:
+            min_value: 0
+            max_value: 100
+  - platform: ens160_i2c
+    i2c_id: bus_voc
+    address: 0x53          # niektoré moduly majú 0x52 (pozri I2C scan v logu)
+    update_interval: 10s
+    eco2:
+      name: "VOC eCO2 ENS160"
+      id: voc_co2
+      on_value:
+        - script.execute: voc_posli
+    tvoc:
+      name: "VOC TVOC ENS160"
+      id: voc_tvoc
+    aqi:
+      name: "VOC AQI ENS160"
+      id: voc_aqi
+    compensation:
+      temperature: voc_t
+      humidity: voc_h
+  - platform: template
+    name: "VOC posielane CO2 doske"
+    id: voc_posielane
+    icon: "mdi:export"
+    unit_of_measurement: ppm
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    name: "VOC citania doskou za 30 s"
+    icon: "mdi:counter"
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: 30s
+    lambda: 'return iaqemu::take_reads();'
+  - platform: template
+    name: "VOC hrany I2C za 30 s"
+    icon: "mdi:sine-wave"
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: 30s
+    lambda: 'return iaqemu::take_isr();'
+  # 30005 / 30006
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    id: communication_error_raw
+    address: 4
+    register_type: read
+    value_type: U_WORD
+    internal: true
+    on_value:
+      - lambda: |-
+          switch ((int) x) {
+            case 0: id(communication_error).publish_state("No error"); break;
+            case 1: id(communication_error).publish_state("Remote controller error"); break;
+            case 4: id(communication_error).publish_state("Modbus RTU error"); break;
+            default: id(communication_error).publish_state("Unknown (" + to_string((int) x) + ")");
+          }
+
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    id: defrost_status_raw
+    address: 5
+    register_type: read
+    value_type: U_WORD
+    internal: true
+    on_value:
+      - lambda: |-
+          switch ((int) x) {
+            case 0: id(defrost_status).publish_state("Not active"); break;
+            case 1: id(defrost_status).publish_state("Active (fireplace defrost)"); break;
+            case 2: id(defrost_status).publish_state("Active (with pre-heater)"); break;
+            case 3: id(defrost_status).publish_state("Active (unbalanced airflows)"); break;
+            default: id(defrost_status).publish_state("Unknown");
+          }
+
+  # 30026–30029 teploty (dºC)
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Extract Air Temperature"
+    id: t_extract
+    address: 25
+    register_type: read
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    filters:
+      - multiply: 0.1
+
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Exhaust Air Temperature"
+    id: t_exhaust
+    address: 26
+    register_type: read
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    filters:
+      - multiply: 0.1
+
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Outdoor Air Temperature"
+    id: t_outdoor
+    address: 27
+    register_type: read
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    filters:
+      - multiply: 0.1
+
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Supply Air Temperature"
+    id: t_supply
+    address: 28
+    register_type: read
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    filters:
+      - multiply: 0.1
+
+  # 30030–30033 vlhkosť
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Relative Humidity Extract Air"
+    id: rh_extract
+    address: 29
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    device_class: humidity
+    state_class: measurement
+
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Relative Humidity Exhaust Air"
+    address: 30
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    device_class: humidity
+    state_class: measurement
+
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Relative Humidity Outdoor Air"
+    id: rh_outdoor
+    address: 31
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    device_class: humidity
+    state_class: measurement
+
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Relative Humidity Supply Air"
+    address: 32
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    device_class: humidity
+    state_class: measurement
+
+  # 30060 / 30061 riadiace napätie motorov (dV) – NOVÉ
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Extract Motor Control Voltage"
+    address: 59
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    filters:
+      - multiply: 0.1
+
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Supply Motor Control Voltage"
+    address: 60
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    filters:
+      - multiply: 0.1
+
+  # 30062 / 30063 otáčky
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "RPM Extract Motor"
+    id: rpm_extract
+    address: 61
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "rpm"
+    state_class: measurement
+    icon: mdi:fan
+
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "RPM Supply Motor"
+    id: rpm_supply
+    address: 62
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "rpm"
+    state_class: measurement
+    icon: mdi:fan
+
+  # 30064 poloha bypass klapky
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    id: bypass_damper_raw
+    address: 63
+    register_type: read
+    value_type: U_WORD
+    internal: true
+    on_value:
+      - lambda: |-
+          switch ((int) x) {
+            case 0: id(bypass_damper_position).publish_state("Closed"); break;
+            case 1: id(bypass_damper_position).publish_state("Open"); break;
+            case 2: id(bypass_damper_position).publish_state("Error"); break;
+            default: id(bypass_damper_position).publish_state("Unknown");
+          }
+
+  # 30091 aktuálny režim
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    id: actual_working_mode_raw
+    address: 90
+    register_type: read
+    value_type: U_WORD
+    internal: true
+    on_value:
+      - lambda: |-
+          static const char *const M[] = {"Snooze", "Low speed", "Medium speed", "High speed", "Boost",
+            "Auto (humidity)", "Auto (VOC)", "Auto (0-10V)", "Boost in auto",
+            "Weekly 1", "Weekly 2", "Weekly 3", "Weekly 4"};
+          int v = (int) x;
+          id(actual_working_mode).publish_state(v >= 0 && v <= 12 ? M[v] : "Unknown");
+
+  # ===== nedokumentované registre nájdené skenom 6.12.2026 (LOW vs MEDIUM) =====
+  # 30107 / 30108 – prietok m³/h (LOW 71, MEDIUM 119; mení sa presne so stupňom)
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Airflow Extract"
+    address: 106
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "m³/h"
+    device_class: volume_flow_rate
+    state_class: measurement
+    icon: mdi:weather-windy
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Airflow Supply"
+    id: airflow_supply_t
+    address: 107
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "m³/h"
+    device_class: volume_flow_rate
+    state_class: measurement
+    icon: mdi:weather-windy
+
+  # ===== ServoFlow klon (2× SDP810), nové registre od 23.12.2026, len na čítanie =====
+  # Pred osadením klonu boli 0. Význam odhadnutý z priebehov pri rozbehu, zastavení a prehodených hadičkách:
+  # 30069 tlak odťah (záporný = prehodené hadičky +/−), 30070 = 13,8·√(30069) prietok odťah,
+  # 30072 tlak prívod, 30073 = 10,9·√(30072) prietok prívod, 30077 cieľový prietok.
+  # Mierka tlaku 0,1 Pa je odhad (sedí s manuálom: 7–77 Pa pri 80–380 m³/h).
+  # Pozor: "Airflow Supply/Extract" (106/107) sú pri ServoFlow cieľ jednotky, nie meranie.
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "ServoFlow Extract Pressure"
+    address: 68
+    register_type: read
+    value_type: S_WORD
+    unit_of_measurement: "Pa"
+    accuracy_decimals: 1
+    filters:
+      - multiply: 0.1
+    device_class: pressure
+    state_class: measurement
+    icon: mdi:gauge
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "ServoFlow Extract Airflow"
+    address: 69
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "m³/h"
+    accuracy_decimals: 0
+    device_class: volume_flow_rate
+    state_class: measurement
+    icon: mdi:fan-chevron-up
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "ServoFlow Supply Pressure"
+    address: 71
+    register_type: read
+    value_type: S_WORD
+    unit_of_measurement: "Pa"
+    accuracy_decimals: 1
+    filters:
+      - multiply: 0.1
+    device_class: pressure
+    state_class: measurement
+    icon: mdi:gauge
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "ServoFlow Supply Airflow"
+    address: 72
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "m³/h"
+    accuracy_decimals: 0
+    device_class: volume_flow_rate
+    state_class: measurement
+    icon: mdi:fan-chevron-down
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "ServoFlow Airflow Target"
+    address: 76
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "m³/h"
+    accuracy_decimals: 0
+    device_class: volume_flow_rate
+    state_class: measurement
+    icon: mdi:target
+
+  # 30003 – zostávajúce dni do výmeny filtra (OPRAVA 19.12.2026: predtým 93, čo je prietok podľa rozvrhu)
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Filter Remaining Days"
+    id: filter_remaining
+    state_class: measurement
+    address: 2
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "d"
+    icon: mdi:air-filter
+
+  # 30079 / 30081 – cieľ vlhkosti a VOC nastavený potenciometrom 35 (80 % / 1700 ppm = poloha A)
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Humidity Target (pot)"
+    address: 78
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "VOC Target (pot)"
+    address: 80
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "ppm"
+    entity_category: diagnostic
+
+  # 40004 – interval filtra v mesiacoch (12 = výrobné nastavenie)
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Filter Timer (unit)"
+    id: filter_months
+    address: 3
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "months"
+    entity_category: diagnostic
+
+  # --- odvodené hodnoty (NOVÉ)
+  - platform: template
+    name: "Heat Recovery Efficiency"
+    unit_of_measurement: "%"
+    state_class: measurement
+    accuracy_decimals: 0
+    icon: mdi:heat-wave
+    update_interval: 60s
+    lambda: |-
+      float to = id(t_outdoor).state, te = id(t_extract).state, ts = id(t_supply).state;
+      if (isnan(to) || isnan(te) || isnan(ts)) return NAN;
+      if (id(bypass_active).state) return NAN;          // pri bypasse nemá zmysel
+      if (fabsf(te - to) < 5.0f) return NAN;             // malý rozdiel = nepresné
+      return (ts - to) / (te - to) * 100.0f;
+
+  - platform: template
+    name: "Absolute Humidity Outdoor"
+    unit_of_measurement: "g/m³"
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 60s
+    lambda: |-
+      float t = id(t_outdoor).state, rh = id(rh_outdoor).state;
+      if (isnan(t) || isnan(rh)) return NAN;
+      return 6.112f * expf(17.67f * t / (t + 243.5f)) * rh * 2.1674f / (273.15f + t);
+
+  - platform: template
+    name: "Absolute Humidity Extract"
+    unit_of_measurement: "g/m³"
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 60s
+    lambda: |-
+      float t = id(t_extract).state, rh = id(rh_extract).state;
+      if (isnan(t) || isnan(rh)) return NAN;
+      return 6.112f * expf(17.67f * t / (t + 243.5f)) * rh * 2.1674f / (273.15f + t);
+
+  # filter – dopočítané z registrov jednotky (interval v mesiacoch a zostávajúce dni)
+  # 30002 – dni od výmeny filtra, počíta ich jednotka
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Days Since Filter Reset"
+    id: filter_days_sensor
+    address: 1
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "d"
+    state_class: measurement
+    accuracy_decimals: 0
+    icon: mdi:air-filter
+
+  - platform: template
+    name: "Filter Days Until Unit Stop"
+    id: filter_stop_days
+    unit_of_measurement: "d"
+    accuracy_decimals: 0
+    icon: mdi:timer-alert
+    update_interval: 60s
+    lambda: |-
+      // podľa návodu aj appky: po vypršaní filtra jednotka beží ešte 60 dní, potom sa zastaví
+      auto now = id(ha_time).now();
+      if (id(filter_alarm).state && id(filter_alarm_since_ts) != 0 && now.is_valid())
+        return 60.0f - (float) ((now.timestamp - id(filter_alarm_since_ts)) / 86400);
+      float r = id(filter_remaining).state;
+      if (isnan(r)) return NAN;
+      return r + 60.0f;
+
+  # ===== nájdené úplným skenom 19.12.2026, len na čítanie (mapa: sabik350-modbus-mapa.md) =====
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Operating Hours"
+    address: 46
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "h"
+    accuracy_decimals: 0
+    icon: mdi:counter
+    device_class: duration
+    state_class: total_increasing
+    skip_updates: 20
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "VOC CO2 Seen By Unit"
+    address: 81
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "ppm"
+    accuracy_decimals: 0
+    icon: mdi:molecule-co2
+    device_class: carbon_dioxide
+    state_class: measurement
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Boost Airflow"
+    address: 87
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "m³/h"
+    accuracy_decimals: 0
+    icon: mdi:weather-windy
+    device_class: volume_flow_rate
+    state_class: measurement
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Nominal Airflow"
+    address: 88
+    register_type: read
+    value_type: U_WORD
+    unit_of_measurement: "m³/h"
+    accuracy_decimals: 0
+    icon: mdi:weather-windy
+    device_class: volume_flow_rate
+    state_class: measurement
+  # nastavenia – význam odvodený z hodnôt (odhad), preto bez zápisu
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Auto Humidity Low Limit"
+    address: 77
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    icon: mdi:water-percent
+    entity_category: diagnostic
+    skip_updates: 40
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Auto Humidity High Limit"
+    address: 78
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    icon: mdi:water-percent
+    entity_category: diagnostic
+    skip_updates: 40
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Auto Humidity Airflow At Low"
+    address: 79
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    icon: mdi:weather-windy
+    entity_category: diagnostic
+    skip_updates: 40
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Auto Humidity Airflow At High"
+    address: 80
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    icon: mdi:weather-windy
+    entity_category: diagnostic
+    skip_updates: 40
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Auto VOC Low Limit"
+    address: 81
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "ppm"
+    accuracy_decimals: 0
+    icon: mdi:molecule-co2
+    entity_category: diagnostic
+    skip_updates: 40
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Auto VOC High Limit"
+    address: 82
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "ppm"
+    accuracy_decimals: 0
+    icon: mdi:molecule-co2
+    entity_category: diagnostic
+    skip_updates: 40
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Auto VOC Airflow At Low"
+    address: 83
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    icon: mdi:weather-windy
+    entity_category: diagnostic
+    skip_updates: 40
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Auto VOC Airflow At High"
+    address: 84
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    icon: mdi:weather-windy
+    entity_category: diagnostic
+    skip_updates: 40
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Boost Setting"
+    address: 127
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    icon: mdi:weather-windy
+    entity_category: diagnostic
+    skip_updates: 40
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Medium Speed Setting"
+    address: 129
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    icon: mdi:weather-windy
+    entity_category: diagnostic
+    skip_updates: 40
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Low Speed Setting"
+    address: 130
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    icon: mdi:weather-windy
+    entity_category: diagnostic
+    skip_updates: 40
+
+# ---------------------------------------------------------------- TEXT
+text_sensor:
+  # 40049–40054 – hodiny jednotky (deň, mesiac, rok, hodina, minúta, sekunda)
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Unit Clock"
+    address: 48
+    register_type: holding
+    register_count: 6
+    response_size: 12
+    raw_encode: NONE
+    skip_updates: 20
+    icon: mdi:clock-outline
+    entity_category: diagnostic
+    lambda: |-
+      if (data.size() < item->offset + 12u) return {};
+      auto w = [&](int i) -> unsigned { return (data[item->offset + 2 * i] << 8) | data[item->offset + 2 * i + 1]; };
+      char b[32];
+      snprintf(b, sizeof(b), "%02u.%02u.%04u %02u:%02u", w(0), w(1), w(2), w(3), w(4));
+      return std::string(b);
+  # --- klon SABIK-VOC ---
+  - platform: template
+    name: "VOC posielany stav"
+    id: voc_stav
+    icon: "mdi:information"
+    update_interval: never
+  - platform: template
+    name: "VOC diagnostika I2C"
+    icon: "mdi:pin"
+    entity_category: diagnostic
+    update_interval: 5s
+    lambda: 'return iaqemu::diag_str();'
+  # priamo prečítané registre ENS160 (0x00 ID, 0x10 režim, 0x20 stav) – ukáže, prečo chýba CO2
+  - platform: template
+    name: "VOC stav ENS160"
+    icon: "mdi:information-outline"
+    entity_category: diagnostic
+    update_interval: 10s
+    lambda: |-
+      uint8_t id_[2] = {0}, mode = 0, st = 0, d[5] = {0};
+      auto rd = [](uint8_t reg, uint8_t *buf, size_t n) {
+        return id(bus_voc).write_readv(0x53, &reg, 1, buf, n) == i2c::ERROR_OK;
+      };
+      if (!rd(0x00, id_, 2) || !rd(0x10, &mode, 1) || !rd(0x20, &st, 1)) return {"neodpoveda na I2C"};
+      static const char *const V[] = {"meria", "zahrievanie 3 min", "prvy rozbeh 1 h", "neplatny vystup"};
+      uint8_t v = (st >> 2) & 3;
+      // surové dáta len mimo bežného merania, aby sme ich nezobrali komponentu ens160
+      bool ok = v != 0 && rd(0x21, d, 5);
+      // ESPHome počas prvého rozbehu (stav 2) hodnoty zahadzuje, hoci snímač už meria.
+      // Po 3 min zahriatia ich preto zverejníme sami; presnosť je zatiaľ len orientačná.
+      uint16_t tv = d[1] | (d[2] << 8), eco = d[3] | (d[4] << 8);
+      if (ok && v == 2 && millis() > 180000 && eco >= 400) {
+        id(voc_tvoc).publish_state(tv);
+        id(voc_aqi).publish_state(d[0] & 7);
+        id(voc_co2).publish_state(eco);      // spustí aj voc_posli -> doska
+      }
+      char b[128];
+      snprintf(b, sizeof(b), "%s | ID %02X%02X rezim 0x%02X stav 0x%02X | surove AQI %u TVOC %u eCO2 %u",
+               V[v], id_[1], id_[0], mode, st, d[0] & 7, d[1] | (d[2] << 8), d[3] | (d[4] << 8));
+      return {std::string(b)};
+  - platform: template
+    name: "Communication Error"
+    id: communication_error
+    entity_category: diagnostic
+  - platform: template
+    name: "Defrost Status"
+    id: defrost_status
+    icon: mdi:snowflake-melt
+  - platform: template
+    name: "Bypass Damper Position"
+    id: bypass_damper_position
+  - platform: template
+    name: "Actual Working Mode"
+    id: actual_working_mode
+    icon: mdi:fan
+
+  # zhrnutie porúch ako v appke (kódy podľa blikania LED, kap. 10.2)
+  - platform: template
+    name: "Alarm Summary"
+    icon: mdi:alert-circle-outline
+    update_interval: 15s
+    lambda: |-
+      std::string s;
+      auto add = [&](const char *t) { if (!s.empty()) s += ", "; s += t; };
+      if (id(err_extract_fan).state) add("Extract fan failure");
+      if (id(err_supply_fan).state) add("Supply fan failure");
+      if (id(err_t_outdoor).state) add("Outdoor air sensor");
+      if (id(err_t_supply).state) add("Supply air sensor");
+      if (id(err_t_extract).state) add("Extract air sensor");
+      if (id(err_t_exhaust).state) add("Exhaust air sensor");
+      if (id(bypass_damper_position).state == "Error") add("By-pass damper");
+      if (id(communication_error).state != "No error" && !id(communication_error).state.empty()) add("Communication");
+      if (id(filter_alarm).state) add("Filter replacement");
+      bool stopped = !id(unit_running).state;
+      if (stopped && id(t_supply).state < 5.0f) add("Frost protection stop (supply < 5 °C)");
+      if (id(active_alarms).state && s.empty()) add("Other alarm (fire / preheater / ServoFlow / VOC) – check unit LED");
+      return s.empty() ? std::string("OK") : s;
+
+  - platform: template
+    name: "Indoor Humidity Comfort"
+    icon: mdi:water-percent
+    update_interval: 60s
+    lambda: |-
+      float rh = id(rh_extract).state;
+      if (isnan(rh)) return {"Unknown"};
+      if (rh < 30) return {"Too dry"};
+      if (rh <= 60) return {"Good"};
+      if (rh <= 70) return {"Humid"};
+      return {"Too humid"};
+
+# ---------------------------------------------------------------- COILS
+switch:
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Manual By-pass"
+    register_type: coil
+    address: 7                 # coil 8
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Allow Automatic By-pass"
+    register_type: coil
+    address: 8                 # coil 9
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Summer Mode"
+    register_type: coil
+    address: 9                 # coil 10 (OPRAVA: predtým 7 = Manual By-pass!)
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Manual Boost"
+    register_type: coil
+    address: 16                # coil 17
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Snooze Mode (1h)"
+    register_type: coil
+    address: 17                # coil 18
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Automatic Working Mode"   # coil 26: 0 = manuálny, 1 = automatický
+    id: auto_mode_switch
+    register_type: coil
+    address: 25
+    on_turn_on:
+      - script.stop: potvrd_prietok
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    id: reset_filter_coil
+    register_type: coil
+    address: 0                 # coil 1
+    internal: true
+
+  - platform: template
+    name: "Night Mode"
+    id: night_mode
+    icon: mdi:weather-night
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_turn_on:
+      - script.execute: apply_schedule
+    on_turn_off:
+      - script.execute: apply_schedule
+  - platform: template
+    name: "Holiday Mode"
+    id: holiday_mode
+    icon: mdi:bag-suitcase
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_turn_on:
+      - script.execute: apply_schedule
+    on_turn_off:
+      - script.execute: apply_schedule
+
+button:
+  - platform: template
+    name: "Reset Filter Alarm"
+    icon: mdi:air-filter
+    on_press:
+      - switch.turn_on: reset_filter_coil
+      - delay: 3s
+      - switch.turn_off: reset_filter_coil
+      - delay: 2s
+      - component.update: sabik
+
+  - platform: template
+    name: "Sync Unit Clock"
+    id: sync_clock
+    entity_category: config
+    on_press:
+      - lambda: |-
+          auto now = id(ha_time).now();
+          if (!now.is_valid()) return;
+          // 40049..40054 = deň, mesiac, rok, hodina, minúta, sekunda
+          std::vector<uint16_t> v = {now.day_of_month, now.month, now.year, now.hour, now.minute, now.second};
+          auto cmd = modbus_controller::ModbusCommandItem::create_write_multiple_command(id(sabik), 48, 6, v);
+          id(sabik)->queue_command(cmd);
+
+# ---------------------------------------------------------------- DISCRETE INPUTS
+binary_sensor:
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Active Alarms"
+    id: active_alarms
+    register_type: discrete_input
+    address: 0
+    device_class: problem
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Filter Alarm"
+    id: filter_alarm
+    register_type: discrete_input
+    address: 1
+    device_class: problem
+    on_state:
+      - lambda: |-
+          auto now = id(ha_time).now();
+          if (x) { if (id(filter_alarm_since_ts) == 0 && now.is_valid()) id(filter_alarm_since_ts) = now.timestamp; }
+          else id(filter_alarm_since_ts) = 0;
+      - component.update: filter_stop_days
+
+  - platform: template
+    name: "Unit Running"
+    id: unit_running
+    device_class: running
+    lambda: |-
+      return id(rpm_supply).state > 100 || id(rpm_extract).state > 100;
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Extract Temp Sensor Error"
+    id: err_t_extract
+    register_type: discrete_input
+    address: 6
+    device_class: problem
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Exhaust Temp Sensor Error"
+    id: err_t_exhaust
+    register_type: discrete_input
+    address: 7
+    device_class: problem
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Outdoor Temp Sensor Error"
+    id: err_t_outdoor
+    register_type: discrete_input
+    address: 8
+    device_class: problem
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Supply Temp Sensor Error"
+    id: err_t_supply
+    register_type: discrete_input
+    address: 9
+    device_class: problem
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Extract Fan Error"
+    id: err_extract_fan
+    register_type: discrete_input
+    address: 10
+    device_class: problem
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Supply Fan Error"
+    id: err_supply_fan
+    register_type: discrete_input
+    address: 11
+    device_class: problem
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Bypass Active"
+    id: bypass_active
+    register_type: discrete_input
+    address: 15
+    device_class: opening
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Boost Contact"
+    register_type: discrete_input
+    address: 28
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Boost Active"
+    register_type: discrete_input
+    address: 29                # overené: 1 = boost aktívny (PDF má opačne)
+
+# ---------------------------------------------------------------- HOLDING
+select:
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    id: selected_airflow_select
+    name: "Selected Airflow"
+    address: 132               # 40133
+    value_type: U_WORD
+    optionsmap:
+      "Manual (low airflow)": 0
+      "Manual (medium airflow)": 1
+      "Manual (nominal airflow)": 2
+      "Auto": 3
+      "Snooze": 4
+    lambda: |-
+      if (x == 6) return std::string("Auto");     // nedokumentovaná hodnota, jednotka ju hlási v Auto
+      return {};
+    write_lambda: |-
+      if (value <= 2) {
+        id(airflow_target) = (int) value;
+        id(potvrd_prietok).execute();
+      } else {
+        id(potvrd_prietok).stop();
+      }
+      return value;
+
+  - platform: template
+    name: "Night Airflow"
+    id: night_airflow
+    optimistic: true
+    restore_value: true
+    entity_category: config
+    options:
+      - "Manual (low airflow)"
+      - "Manual (medium airflow)"
+    initial_option: "Manual (low airflow)"
+
+number:
+  - platform: template
+    name: "Night Start Hour"
+    id: night_start
+    optimistic: true
+    restore_value: true
+    initial_value: 22
+    min_value: 0
+    max_value: 23
+    step: 1
+    unit_of_measurement: "h"
+    entity_category: config
+  - platform: template
+    name: "Night End Hour"
+    id: night_end
+    optimistic: true
+    restore_value: true
+    initial_value: 6
+    min_value: 0
+    max_value: 23
+    step: 1
+    unit_of_measurement: "h"
+    entity_category: config
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Manual By-pass Timer"
+    address: 56                # 40057
+    value_type: U_WORD
+    min_value: 1
+    max_value: 8
+    step: 1
+    unit_of_measurement: "h"
+    entity_category: config
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "By-pass Min Outdoor Temp"
+    address: 63                # 40064, 120–200 dºC
+    value_type: U_WORD
+    min_value: 12
+    max_value: 20
+    step: 0.5
+    multiply: 10
+    unit_of_measurement: "°C"
+    entity_category: config
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "By-pass Min Extract Temp"
+    address: 65                # 40066, 210–300 dºC
+    value_type: U_WORD
+    min_value: 21
+    max_value: 30
+    step: 0.5
+    multiply: 10
+    unit_of_measurement: "°C"
+    entity_category: config
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "By-pass Min Extract-Outdoor Diff"
+    address: 67                # 40068, 30–60 dºC
+    value_type: U_WORD
+    min_value: 3
+    max_value: 6
+    step: 0.5
+    multiply: 10
+    unit_of_measurement: "°C"
+    entity_category: config
+  # 40073 – teplota pre letný režim (130 = 13,0 °C = výrobné nastavenie podľa návodu)
+  - platform: modbus_controller
+    modbus_controller_id: sabik
+    name: "Summer Mode Switch Temperature"
+    address: 72
+    value_type: U_WORD
+    min_value: 10
+    max_value: 22
+    step: 0.5
+    multiply: 10
+    unit_of_measurement: "°C"
+    entity_category: config
+
+# ---------------------------------------------------------------- SKEN MODBUSU (len čítanie)
+# Zápis "funkcia,adresa,počet" (funkcia 1 = coil, 2 = discrete, 3 = holding, 4 = input) prečíta blok
+# a výsledok vypíše do logu ako "SKEN f,a,n hex". Zapisovať do jednotky sa týmto nedá.
+text:
+  - platform: template
+    name: "Modbus sken"
+    mode: text
+    optimistic: true
+    entity_category: diagnostic
+    disabled_by_default: true
+    on_value:
+      - lambda: |-
+          unsigned f = 0, a = 0, n = 0;
+          if (sscanf(x.c_str(), "%u,%u,%u", &f, &a, &n) != 3) return;
+          if (f < 1 || f > 4 || n < 1 || n > (f <= 2 ? 400u : 50u) || a + n > 65536u) return;
+          auto t = f == 1 ? modbus::EntityType::COIL : f == 2 ? modbus::EntityType::DISCRETE_INPUT
+                 : f == 3 ? modbus::EntityType::HOLDING : modbus::EntityType::INPUT_REGISTER;
+          auto cmd = modbus_controller::ModbusCommandItem::create_read_command(id(sabik), t, a, n,
+            [f, n](modbus::EntityType, uint16_t start, std::span<const uint8_t> d) {
+              std::string h;
+              char b[3];
+              for (uint8_t v : d) { snprintf(b, sizeof(b), "%02X", v); h += b; }
+              ESP_LOGI("sken", "SKEN %u,%u,%u %s", f, (unsigned) start, n, h.c_str());
+            });
+          id(sabik)->queue_command(cmd);

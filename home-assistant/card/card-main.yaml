@@ -1,0 +1,173 @@
+# Karta rekuperácie (custom:button-card) – vlož do dashboardu ako 1. kartu
+# Needs: button-card, Bubble Card (HACS), package rekuperacia_karta.yaml
+type: custom:button-card
+entity: sensor.sabik_350_actual_working_mode
+name: Rekuperácia
+show_state: false
+show_label: true
+triggers_update:
+- sensor.sabik_350_actual_working_mode
+- select.sabik_350_selected_airflow
+- switch.sabik_350_manual_boost
+- switch.sabik_350_snooze_mode_1h
+- switch.sabik_350_manual_by_pass
+- switch.sabik_350_summer_mode
+- input_boolean.rekuperacia_stop_poziar
+- sensor.sabik_350_bypass_damper_position
+- sensor.sabik_350_defrost_status
+- sensor.sabik_350_alarm_summary
+- sensor.sabik_350_filter_remaining_days
+- sensor.sabik_350_servoflow_supply_airflow
+- sensor.sabik_350_servoflow_extract_airflow
+- sensor.sabik_350_servoflow_airflow_target
+icon: |-
+  [[[
+    const val = id => states[id] ? states[id].state : 'unavailable';
+    const on = id => val(id) === 'on';
+    const num = (id, d = 0) => { const v = parseFloat(val(id)); return isNaN(v) ? '--' : v.toFixed(d).replace('.', ','); };
+    const NAZVY = {'Snooze':'Pauza','Low speed':'Nízky','Medium speed':'Stredný','High speed':'Vysoký','Boost':'Boost',
+      'Boost in auto':'Boost','Auto (humidity)':'Auto (vlhkosť)','Auto (VOC)':'Auto (VOC)','Auto (0-10V)':'Auto'};
+    const ALARMY = {'Extract fan failure':'Porucha ventilátora odťahu','Supply fan failure':'Porucha ventilátora prívodu',
+      'Outdoor air sensor':'Porucha snímača vonku','Supply air sensor':'Porucha snímača prívodu','Extract air sensor':'Porucha snímača odťahu',
+      'Exhaust air sensor':'Porucha snímača odpadu','By-pass damper':'Porucha klapky by-passu','Communication':'Chyba komunikácie','Filter replacement':'Vymeň filter'};
+    const m = val('sensor.sabik_350_actual_working_mode');
+    const mimo = m === 'unavailable' || m === 'unknown';
+    const poziar = on('input_boolean.rekuperacia_stop_poziar');
+    const rezim = NAZVY[m] || 'Týždenný program';
+    const al = val('sensor.sabik_350_alarm_summary');
+    const alarm = ['OK', 'unknown', 'unavailable', ''].includes(al) ? '' : al.split(', ').map(a => ALARMY[a] || (a.startsWith('Frost') ? 'Ochrana pred mrazom' : 'Iná porucha, pozri jednotku')).join(', ');
+    const lenFilter = al === 'Filter replacement';
+    const bypass = val('sensor.sabik_350_bypass_damper_position') === 'Open';
+
+    if (poziar) return 'mdi:fire-alert';
+    if (mimo) return 'mdi:fan-off';
+    if (alarm) return lenFilter ? 'mdi:air-filter' : 'mdi:alert-circle-outline';
+    return m === 'Snooze' ? 'mdi:fan-off' : 'mdi:fan';
+  ]]]
+label: |-
+  [[[
+    const val = id => states[id] ? states[id].state : 'unavailable';
+    const on = id => val(id) === 'on';
+    const num = (id, d = 0) => { const v = parseFloat(val(id)); return isNaN(v) ? '--' : v.toFixed(d).replace('.', ','); };
+    const NAZVY = {'Snooze':'Pauza','Low speed':'Nízky','Medium speed':'Stredný','High speed':'Vysoký','Boost':'Boost',
+      'Boost in auto':'Boost','Auto (humidity)':'Auto (vlhkosť)','Auto (VOC)':'Auto (VOC)','Auto (0-10V)':'Auto'};
+    const ALARMY = {'Extract fan failure':'Porucha ventilátora odťahu','Supply fan failure':'Porucha ventilátora prívodu',
+      'Outdoor air sensor':'Porucha snímača vonku','Supply air sensor':'Porucha snímača prívodu','Extract air sensor':'Porucha snímača odťahu',
+      'Exhaust air sensor':'Porucha snímača odpadu','By-pass damper':'Porucha klapky by-passu','Communication':'Chyba komunikácie','Filter replacement':'Vymeň filter'};
+    const m = val('sensor.sabik_350_actual_working_mode');
+    const mimo = m === 'unavailable' || m === 'unknown';
+    const poziar = on('input_boolean.rekuperacia_stop_poziar');
+    const rezim = NAZVY[m] || 'Týždenný program';
+    const al = val('sensor.sabik_350_alarm_summary');
+    const alarm = ['OK', 'unknown', 'unavailable', ''].includes(al) ? '' : al.split(', ').map(a => ALARMY[a] || (a.startsWith('Frost') ? 'Ochrana pred mrazom' : 'Iná porucha, pozri jednotku')).join(', ');
+    const lenFilter = al === 'Filter replacement';
+    const bypass = val('sensor.sabik_350_bypass_damper_position') === 'Open';
+
+    if (poziar) return 'Zastavená – požiar';
+    if (mimo) return 'Nedostupná';
+    if (alarm) return alarm;
+    if (m === 'Snooze') return 'Pauza';
+    if (bypass) return rezim + ' · by-pass otvorený';
+    return rezim + ' · ' + num('sensor.sabik_350_servoflow_supply_airflow') + ' m³/h';
+  ]]]
+custom_fields:
+  ikony: |-
+    [[[
+      const val = id => states[id] ? states[id].state : 'unavailable';
+      const on = id => val(id) === 'on';
+      const num = (id, d = 0) => { const v = parseFloat(val(id)); return isNaN(v) ? '--' : v.toFixed(d).replace('.', ','); };
+      const NAZVY = {'Snooze':'Pauza','Low speed':'Nízky','Medium speed':'Stredný','High speed':'Vysoký','Boost':'Boost',
+        'Boost in auto':'Boost','Auto (humidity)':'Auto (vlhkosť)','Auto (VOC)':'Auto (VOC)','Auto (0-10V)':'Auto'};
+      const ALARMY = {'Extract fan failure':'Porucha ventilátora odťahu','Supply fan failure':'Porucha ventilátora prívodu',
+        'Outdoor air sensor':'Porucha snímača vonku','Supply air sensor':'Porucha snímača prívodu','Extract air sensor':'Porucha snímača odťahu',
+        'Exhaust air sensor':'Porucha snímača odpadu','By-pass damper':'Porucha klapky by-passu','Communication':'Chyba komunikácie','Filter replacement':'Vymeň filter'};
+      const m = val('sensor.sabik_350_actual_working_mode');
+      const mimo = m === 'unavailable' || m === 'unknown';
+      const poziar = on('input_boolean.rekuperacia_stop_poziar');
+      const rezim = NAZVY[m] || 'Týždenný program';
+      const al = val('sensor.sabik_350_alarm_summary');
+      const alarm = ['OK', 'unknown', 'unavailable', ''].includes(al) ? '' : al.split(', ').map(a => ALARMY[a] || (a.startsWith('Frost') ? 'Ochrana pred mrazom' : 'Iná porucha, pozri jednotku')).join(', ');
+      const lenFilter = al === 'Filter replacement';
+      const bypass = val('sensor.sabik_350_bypass_damper_position') === 'Open';
+
+      const ico = (i, c) => `<ha-icon icon="${i}" style="color:${c};--mdc-icon-size:24px"></ha-icon>`;
+      return (bypass ? ico('mdi:valve-open', '#26c6da') : '') + (on('switch.sabik_350_summer_mode') ? ico('mdi:weather-sunny', '#ffb300') : '')
+           + (val('sensor.sabik_350_defrost_status').startsWith('Active') ? ico('mdi:snowflake-melt', '#8fd3ff') : '')
+           + (val('sensor.sabik_350_defrost_status').includes('pre-heater') ? ico('mdi:heating-coil', '#ff8a4c') : '');
+    ]]]
+tap_action:
+  action: navigate
+  navigation_path: '#rekuperacia'
+hold_action:
+  action: navigate
+  navigation_path: '#rekuperacia'
+styles:
+  grid:
+  - grid-template-areas: '"i n ikony" "i l ikony"'
+  - grid-template-columns: 56px 1fr auto
+  - grid-template-rows: auto auto
+  card:
+  - padding: 12px
+  - border-radius: 16px
+  icon:
+  - width: 32px
+  - color: |-
+      [[[
+        const val = id => states[id] ? states[id].state : 'unavailable';
+        const on = id => val(id) === 'on';
+        const num = (id, d = 0) => { const v = parseFloat(val(id)); return isNaN(v) ? '--' : v.toFixed(d).replace('.', ','); };
+        const NAZVY = {'Snooze':'Pauza','Low speed':'Nízky','Medium speed':'Stredný','High speed':'Vysoký','Boost':'Boost',
+          'Boost in auto':'Boost','Auto (humidity)':'Auto (vlhkosť)','Auto (VOC)':'Auto (VOC)','Auto (0-10V)':'Auto'};
+        const ALARMY = {'Extract fan failure':'Porucha ventilátora odťahu','Supply fan failure':'Porucha ventilátora prívodu',
+          'Outdoor air sensor':'Porucha snímača vonku','Supply air sensor':'Porucha snímača prívodu','Extract air sensor':'Porucha snímača odťahu',
+          'Exhaust air sensor':'Porucha snímača odpadu','By-pass damper':'Porucha klapky by-passu','Communication':'Chyba komunikácie','Filter replacement':'Vymeň filter'};
+        const m = val('sensor.sabik_350_actual_working_mode');
+        const mimo = m === 'unavailable' || m === 'unknown';
+        const poziar = on('input_boolean.rekuperacia_stop_poziar');
+        const rezim = NAZVY[m] || 'Týždenný program';
+        const al = val('sensor.sabik_350_alarm_summary');
+        const alarm = ['OK', 'unknown', 'unavailable', ''].includes(al) ? '' : al.split(', ').map(a => ALARMY[a] || (a.startsWith('Frost') ? 'Ochrana pred mrazom' : 'Iná porucha, pozri jednotku')).join(', ');
+        const lenFilter = al === 'Filter replacement';
+        const bypass = val('sensor.sabik_350_bypass_damper_position') === 'Open';
+
+        if (poziar) return '#ff5252';
+        if (mimo || m === 'Snooze') return 'var(--disabled-text-color)';
+        if (alarm) return lenFilter ? '#ffb300' : '#ff5252';
+        return rezim === 'Boost' ? '#ff8a4c' : bypass ? '#26c6da' : '#4da3ff';
+      ]]]
+  - animation: |-
+      [[[
+        const val = id => states[id] ? states[id].state : 'unavailable';
+        const on = id => val(id) === 'on';
+        const num = (id, d = 0) => { const v = parseFloat(val(id)); return isNaN(v) ? '--' : v.toFixed(d).replace('.', ','); };
+        const NAZVY = {'Snooze':'Pauza','Low speed':'Nízky','Medium speed':'Stredný','High speed':'Vysoký','Boost':'Boost',
+          'Boost in auto':'Boost','Auto (humidity)':'Auto (vlhkosť)','Auto (VOC)':'Auto (VOC)','Auto (0-10V)':'Auto'};
+        const ALARMY = {'Extract fan failure':'Porucha ventilátora odťahu','Supply fan failure':'Porucha ventilátora prívodu',
+          'Outdoor air sensor':'Porucha snímača vonku','Supply air sensor':'Porucha snímača prívodu','Extract air sensor':'Porucha snímača odťahu',
+          'Exhaust air sensor':'Porucha snímača odpadu','By-pass damper':'Porucha klapky by-passu','Communication':'Chyba komunikácie','Filter replacement':'Vymeň filter'};
+        const m = val('sensor.sabik_350_actual_working_mode');
+        const mimo = m === 'unavailable' || m === 'unknown';
+        const poziar = on('input_boolean.rekuperacia_stop_poziar');
+        const rezim = NAZVY[m] || 'Týždenný program';
+        const al = val('sensor.sabik_350_alarm_summary');
+        const alarm = ['OK', 'unknown', 'unavailable', ''].includes(al) ? '' : al.split(', ').map(a => ALARMY[a] || (a.startsWith('Frost') ? 'Ochrana pred mrazom' : 'Iná porucha, pozri jednotku')).join(', ');
+        const lenFilter = al === 'Filter replacement';
+        const bypass = val('sensor.sabik_350_bypass_damper_position') === 'Open';
+
+        return poziar || mimo || alarm || m === 'Snooze' ? 'none' : 'rotating 3s linear infinite';
+      ]]]
+  name:
+  - justify-self: start
+  - font-weight: 600
+  label:
+  - justify-self: start
+  - font-size: 14px
+  - color: var(--secondary-text-color)
+  custom_fields:
+    ikony:
+    - align-self: center
+    - display: flex
+    - gap: 6px
+grid_options:
+  columns: 12
+  rows: auto

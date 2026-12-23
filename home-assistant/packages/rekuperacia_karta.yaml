@@ -1,0 +1,61 @@
+# Rekuperácia SABIK 350 – prepínanie režimov z karty na dashboarde (19.12.2026)
+# Umiestnenie v HA: /config/packages/rekuperacia_karta.yaml
+script:
+  rekuperacia_rezim:
+    alias: Rekuperácia – prepnúť režim
+    description: auto, low, med, high, boost, pauza. Druhé stlačenie boostu alebo pauzy ich vypne.
+    icon: mdi:fan
+    mode: queued
+    max: 3
+    fields:
+      rezim:
+        name: Režim
+        required: true
+        selector:
+          select:
+            options: [auto, low, med, high, boost, pauza]
+    sequence:
+      # Kým platí stop pri požiari, režim sa z karty nedá zmeniť.
+      - condition: state
+        entity_id: input_boolean.rekuperacia_stop_poziar
+        state: "off"
+      - variables:
+          boost: "{{ is_state('switch.sabik_350_manual_boost', 'on') }}"
+          pauza: "{{ is_state('switch.sabik_350_snooze_mode_1h', 'on') }}"
+      - if: "{{ pauza }}"
+        then:
+          - action: switch.turn_off
+            target:
+              entity_id: switch.sabik_350_snooze_mode_1h
+      - if: "{{ boost }}"
+        then:
+          - action: switch.turn_off
+            target:
+              entity_id: switch.sabik_350_manual_boost
+      - if: "{{ (pauza or boost) and not (rezim == 'boost' and boost) and not (rezim == 'pauza' and pauza) }}"
+        then:
+          - delay: 2
+      - choose:
+          - conditions: "{{ rezim == 'boost' }}"
+            sequence:
+              - condition: template
+                value_template: "{{ not boost }}"
+              - action: switch.turn_on
+                target:
+                  entity_id: switch.sabik_350_manual_boost
+          - conditions: "{{ rezim == 'pauza' }}"
+            sequence:
+              - condition: template
+                value_template: "{{ not pauza }}"
+              - action: switch.turn_on
+                target:
+                  entity_id: switch.sabik_350_snooze_mode_1h
+          - conditions: "{{ rezim in ['auto', 'low', 'med', 'high'] }}"
+            sequence:
+              - action: select.select_option
+                target:
+                  entity_id: select.sabik_350_selected_airflow
+                data:
+                  option: >-
+                    {{ {'auto': 'Auto', 'low': 'Manual (low airflow)',
+                        'med': 'Manual (medium airflow)', 'high': 'Manual (nominal airflow)'}[rezim] }}

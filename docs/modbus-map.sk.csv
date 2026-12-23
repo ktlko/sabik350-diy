@@ -1,0 +1,1445 @@
+﻿typ;adresa_ESPHome;adresa_manual;hodnota;Auto;Boost;Nizky_stupen;vyznam;istota
+Merania;0;30001;12;12;12;12;Interval filtra (mesiace);odhad
+Merania;1;30002;162;162;162;162;Dni od výmeny filtra (6.12.: 150, dnes 162);overené počas 12 dní
+Merania;2;30003;197;197;197;197;Zostávajúce dni filtra (6.12.: 209, dnes 197);overené počas 12 dní
+Merania;3;30004;19;19;19;19;;neznáme
+Merania;4;30005;0;0;0;0;Chyba komunikácie;manuál
+Merania;5;30006;0;0;0;0;Stav odmrazovania;manuál
+Merania;6;30007;0;0;0;0;;neznáme
+Merania;7;30008;0;0;0;0;;neznáme
+Merania;8;30009;0;0;0;0;;neznáme
+Merania;9;30010;0;0;0;0;;neznáme
+Merania;10;30011;0;0;0;0;;neznáme
+Merania;11;30012;0;0;0;0;;neznáme
+Merania;12;30013;0;0;0;0;;neznáme
+Merania;13;30014;0;0;0;0;;neznáme
+Merania;14;30015;0;0;0;0;;neznáme
+Merania;15;30016;-30;-30;-30;-30;;neznáme
+Merania;16;30017;0;0;0;0;;neznáme
+Merania;17;30018;0;0;0;0;;neznáme
+Merania;18;30019;0;0;0;0;;neznáme
+Merania;19;30020;0;0;0;0;;neznáme
+Merania;20;30021;0;0;0;0;;neznáme
+Merania;21;30022;158;160;160;160;;neznáme
+Merania;22;30023;0;0;0;0;;neznáme
+Merania;23;30024;0;0;0;0;;neznáme
+Merania;24;30025;0;0;0;0;;neznáme
+Merania;25;30026;224;222;223;222;Teplota odťah (×0,1 °C);manuál
+Merania;26;30027;196;197;195;196;Teplota odpadový (×0,1 °C);manuál
+Merania;27;30028;155;157;157;157;Teplota vonku (×0,1 °C);manuál
+Merania;28;30029;227;224;224;226;Teplota prívod (×0,1 °C);manuál
+Merania;29;30030;49;49;48;49;Vlhkosť odťah (%);manuál
+Merania;30;30031;59;58;58;58;Vlhkosť odpadový (%);manuál
+Merania;31;30032;59;59;59;59;Vlhkosť vonku (%);manuál
+Merania;32;30033;42;42;42;42;Vlhkosť prívod (%);manuál
+Merania;33;30034;17;17;17;17;;neznáme
+Merania;34;30035;1;1;1;1;;neznáme
+Merania;35;30036;22;22;22;22;;neznáme
+Merania;36;30037;0;0;0;0;;neznáme
+Merania;37;30038;0;0;0;0;;neznáme
+Merania;38;30039;0;0;0;0;;neznáme
+Merania;39;30040;0;0;0;0;;neznáme
+Merania;40;30041;0;0;0;0;;neznáme
+Merania;41;30042;0;0;0;0;;neznáme
+Merania;42;30043;0;0;0;0;;neznáme
+Merania;43;30044;0;0;0;0;;neznáme
+Merania;44;30045;0;0;0;0;;neznáme
+Merania;45;30046;0;0;0;0;;neznáme
+Merania;46;30047;16212;16212;16212;16212;Motohodiny ventilátora (6.12.: 15920);overené (za 2 h pribudli 2)
+Merania;47;30048;0;0;0;0;;neznáme
+Merania;48;30049;16213;16214;16214;16214;Motohodiny ventilátora (6.12.: 15921);odhad
+Merania;49;30050;0;0;0;0;;neznáme
+Merania;50;30051;29;29;29;29;Počítadlo (6.12.: 28);odhad
+Merania;51;30052;0;0;0;0;;neznáme
+Merania;52;30053;30;30;30;30;Počítadlo (6.12.: 29);odhad
+Merania;53;30054;0;0;0;0;;neznáme
+Merania;54;30055;759;759;759;759;Počítadlo (6.12.: 758);odhad
+Merania;55;30056;0;0;0;0;;neznáme
+Merania;56;30057;759;759;759;759;Počítadlo (6.12.: 758);odhad
+Merania;57;30058;0;0;0;0;;neznáme
+Merania;58;30059;11;11;11;11;;neznáme
+Merania;59;30060;24;24;59;21;Napätie motora odťah (×0,1 V);manuál
+Merania;60;30061;24;24;59;21;Napätie motora prívod (×0,1 V);manuál
+Merania;61;30062;923;939;2023;860;Otáčky odťah;manuál
+Merania;62;30063;919;938;2010;861;Otáčky prívod;manuál
+Merania;63;30064;0;0;0;0;Poloha by-passu;manuál
+Merania;64;30065;0;0;0;0;;neznáme
+Merania;65;30066;0;0;0;0;;neznáme
+Merania;66;30067;0;0;0;0;;neznáme
+Merania;67;30068;0;0;0;0;;neznáme
+Merania;68;30069;0;0;0;0;;neznáme
+Merania;69;30070;0;0;0;0;;neznáme
+Merania;70;30071;0;0;0;0;;neznáme
+Merania;71;30072;0;0;0;0;;neznáme
+Merania;72;30073;0;0;0;0;;neznáme
+Merania;73;30074;0;0;0;0;;neznáme
+Merania;74;30075;0;0;0;0;;neznáme
+Merania;75;30076;0;0;0;0;;neznáme
+Merania;76;30077;0;0;0;0;;neznáme
+Merania;77;30078;0;0;0;0;;neznáme
+Merania;78;30079;80;80;80;80;Cieľ vlhkosti z potenciometra 35 (%);overené
+Merania;79;30080;82;82;79;82;;neznáme
+Merania;80;30081;1700;1700;1700;1700;Cieľ VOC z potenciometra 35 (ppm);overené
+Merania;81;30082;488;502;511;517;CO2 prijaté zo snímača VOC (ppm);overené
+Merania;82;30083;74;75;75;76;;neznáme
+Merania;83;30084;0;0;0;0;;neznáme
+Merania;84;30085;0;0;0;0;;neznáme
+Merania;85;30086;0;0;0;0;;neznáme
+Merania;86;30087;0;0;0;0;;neznáme
+Merania;87;30088;0;0;222;0;Prietok boostu (m³/h), mimo boostu 0;overené
+Merania;88;30089;171;171;171;171;Menovitý prietok V3 (m³/h);odhad
+Merania;89;30090;0;0;0;0;;neznáme
+Merania;90;30091;5;5;8;1;Aktuálny režim;manuál
+Merania;91;30092;2;2;2;2;;neznáme
+Merania;92;30093;1;1;1;1;;neznáme
+Merania;93;30094;171;171;171;171;Prietok podľa hodinového rozvrhu 119/171 (m³/h), NIE dni filtra;overené
+Merania;94;30095;0;0;0;0;Žiadaná rýchlosť v ručnom režime (%);odhad
+Merania;95;30096;0;0;0;0;;neznáme
+Merania;96;30097;0;0;0;0;;neznáme
+Merania;97;30098;951;959;959;945;;neznáme
+Merania;98;30099;993;982;982;971;;neznáme
+Merania;99;30100;892;901;901;887;;neznáme
+Merania;100;30101;947;936;936;926;;neznáme
+Merania;101;30102;82;82;0;109;;neznáme
+Merania;102;30103;0;0;0;0;;neznáme
+Merania;103;30104;1755;1775;1775;1755;;neznáme
+Merania;104;30105;0;0;0;0;;neznáme
+Merania;105;30106;0;0;0;0;;neznáme
+Merania;106;30107;79;82;222;71;Prietok odťah (m³/h);overené
+Merania;107;30108;79;82;222;71;Prietok prívod (m³/h);overené
+Merania;108;30109;0;0;0;0;;neznáme
+Merania;109;30110;0;0;0;0;;neznáme
+Merania;110;30111;0;;;;;neznáme
+Merania;111;30112;340;;;;;neznáme
+Merania;112;30113;300;;;;;neznáme
+Merania;113;30114;240;;;;;neznáme
+Merania;114;30115;180;;;;;neznáme
+Merania;115;30116;120;;;;;neznáme
+Merania;116;30117;60;;;;;neznáme
+Merania;117;30118;0;;;;;neznáme
+Merania;118;30119;368;;;;;neznáme
+Merania;119;30120;391;;;;;neznáme
+Merania;120;30121;378;;;;;neznáme
+Merania;121;30122;387;;;;;neznáme
+Merania;122;30123;368;;;;;neznáme
+Merania;123;30124;326;;;;;neznáme
+Merania;124;30125;0;;;;;neznáme
+Merania;125;30126;425;;;;;neznáme
+Merania;126;30127;434;;;;;neznáme
+Merania;127;30128;435;;;;;neznáme
+Merania;128;30129;452;452;452;452;;neznáme
+Merania;129;30130;466;466;466;466;;neznáme
+Merania;130;30131;408;408;408;408;;neznáme
+Merania;131;30132;0;0;0;0;;neznáme
+Merania;132;30133;0;0;0;0;;neznáme
+Merania;133;30134;50;50;50;50;;neznáme
+Merania;134;30135;1;1;1;1;;neznáme
+Merania;135;30136;1;1;1;1;;neznáme
+Merania;136;30137;0;0;0;0;;neznáme
+Nastavenia;0;40001;1;;;;Modbus adresa;manuál
+Nastavenia;1;40002;192;;;;Rýchlosť (192 = 19200);manuál
+Nastavenia;2;40003;0;;;;Parita;manuál
+Nastavenia;3;40004;12;;;;Interval filtra (mesiace);odhad
+Nastavenia;4;40005;60;;;;;neznáme
+Nastavenia;5;40006;50;;;;;neznáme
+Nastavenia;6;40007;120;;;;;neznáme
+Nastavenia;7;40008;5;;;;;neznáme
+Nastavenia;8;40009;5;;;;;neznáme
+Nastavenia;9;40010;0;;;;;neznáme
+Nastavenia;10;40011;0;;;;;neznáme
+Nastavenia;11;40012;0;;;;;neznáme
+Nastavenia;12;40013;0;;;;;neznáme
+Nastavenia;13;40014;0;;;;;neznáme
+Nastavenia;14;40015;0;;;;;neznáme
+Nastavenia;15;40016;0;;;;;neznáme
+Nastavenia;16;40017;0;;;;;neznáme
+Nastavenia;17;40018;0;;;;;neznáme
+Nastavenia;18;40019;0;;;;;neznáme
+Nastavenia;19;40020;0;;;;;neznáme
+Nastavenia;20;40021;0;;;;;neznáme
+Nastavenia;21;40022;0;;;;;neznáme
+Nastavenia;22;40023;0;;;;;neznáme
+Nastavenia;23;40024;-60;;;;;neznáme
+Nastavenia;24;40025;-30;;;;;neznáme
+Nastavenia;25;40026;0;;;;;neznáme
+Nastavenia;26;40027;30;;;;;neznáme
+Nastavenia;27;40028;30;;;;;neznáme
+Nastavenia;28;40029;42;;;;;neznáme
+Nastavenia;29;40030;5;;;;;neznáme
+Nastavenia;30;40031;5;;;;;neznáme
+Nastavenia;31;40032;60;;;;;neznáme
+Nastavenia;32;40033;40;;;;;neznáme
+Nastavenia;33;40034;20;;;;;neznáme
+Nastavenia;34;40035;101;;;;;neznáme
+Nastavenia;35;40036;0;;;;;neznáme
+Nastavenia;36;40037;30;;;;;neznáme
+Nastavenia;37;40038;5;;;;;neznáme
+Nastavenia;38;40039;5;;;;;neznáme
+Nastavenia;39;40040;90;;;;;neznáme
+Nastavenia;40;40041;30;;;;;neznáme
+Nastavenia;41;40042;60;;;;;neznáme
+Nastavenia;42;40043;5;;;;;neznáme
+Nastavenia;43;40044;60;;;;;neznáme
+Nastavenia;44;40045;40;;;;;neznáme
+Nastavenia;45;40046;20;;;;;neznáme
+Nastavenia;46;40047;40;;;;;neznáme
+Nastavenia;47;40048;20;;;;;neznáme
+Nastavenia;48;40049;19;;;;Deň;manuál
+Nastavenia;49;40050;12;;;;Mesiac;manuál
+Nastavenia;50;40051;2026;;;;Rok;manuál
+Nastavenia;51;40052;9;;;;Hodina;manuál
+Nastavenia;52;40053;36;;;;Minúta;manuál
+Nastavenia;53;40054;18;23;23;36;Sekunda;manuál
+Nastavenia;54;40055;101;101;101;101;;neznáme
+Nastavenia;55;40056;101;101;101;101;;neznáme
+Nastavenia;56;40057;7;7;7;7;Časovač ručného by-passu (h);manuál
+Nastavenia;57;40058;1;1;1;1;;neznáme
+Nastavenia;58;40059;2;2;2;2;;neznáme
+Nastavenia;59;40060;8;8;8;8;;neznáme
+Nastavenia;60;40061;5;5;5;5;;neznáme
+Nastavenia;61;40062;0;;;;;neznáme
+Nastavenia;62;40063;0;;;;;neznáme
+Nastavenia;63;40064;130;;;;By-pass: min. vonku (×0,1 °C);manuál
+Nastavenia;64;40065;16;;;;;neznáme
+Nastavenia;65;40066;225;;;;By-pass: min. odťah (×0,1 °C);manuál
+Nastavenia;66;40067;16;;;;;neznáme
+Nastavenia;67;40068;30;;;;By-pass: min. rozdiel (×0,1 °C);manuál
+Nastavenia;68;40069;0;;;;;neznáme
+Nastavenia;69;40070;0;;;;;neznáme
+Nastavenia;70;40071;0;;;;;neznáme
+Nastavenia;71;40072;8;;;;;neznáme
+Nastavenia;72;40073;130;;;;Teplota letného režimu (×0,1 °C);odhad
+Nastavenia;73;40074;0;;;;;neznáme
+Nastavenia;74;40075;0;;;;;neznáme
+Nastavenia;75;40076;5;;;;;neznáme
+Nastavenia;76;40077;100;;;;;neznáme
+Nastavenia;77;40078;45;;;;Auto vlhkosť: spodná hranica (%);odhad
+Nastavenia;78;40079;80;;;;Auto vlhkosť: horná hranica (%);odhad
+Nastavenia;79;40080;42;;;;Auto vlhkosť: prietok pri spodnej hranici (%);odhad
+Nastavenia;80;40081;100;;;;Auto vlhkosť: prietok pri hornej hranici (%);odhad
+Nastavenia;81;40082;450;;;;Auto VOC: spodná hranica (ppm);odhad
+Nastavenia;82;40083;1500;;;;Auto VOC: horná hranica (ppm);odhad
+Nastavenia;83;40084;42;;;;Auto VOC: prietok pri spodnej hranici (%);odhad
+Nastavenia;84;40085;100;;;;Auto VOC: prietok pri hornej hranici (%);odhad
+Nastavenia;85;40086;70;;;;;neznáme
+Nastavenia;86;40087;42;;;;;neznáme
+Nastavenia;87;40088;100;;;;;neznáme
+Nastavenia;88;40089;0;;;;;neznáme
+Nastavenia;89;40090;10;;;;;neznáme
+Nastavenia;90;40091;0;;;;;neznáme
+Nastavenia;91;40092;0;;;;;neznáme
+Nastavenia;92;40093;0;;;;;neznáme
+Nastavenia;93;40094;0;;;;;neznáme
+Nastavenia;94;40095;0;;;;;neznáme
+Nastavenia;95;40096;0;;;;;neznáme
+Nastavenia;96;40097;0;;;;;neznáme
+Nastavenia;97;40098;0;;;;;neznáme
+Nastavenia;98;40099;0;;;;;neznáme
+Nastavenia;99;40100;0;;;;;neznáme
+Nastavenia;100;40101;0;;;;;neznáme
+Nastavenia;101;40102;0;;;;;neznáme
+Nastavenia;102;40103;0;;;;;neznáme
+Nastavenia;103;40104;0;;;;;neznáme
+Nastavenia;104;40105;0;;;;;neznáme
+Nastavenia;105;40106;0;;;;;neznáme
+Nastavenia;106;40107;0;;;;;neznáme
+Nastavenia;107;40108;0;;;;;neznáme
+Nastavenia;108;40109;0;;;;;neznáme
+Nastavenia;109;40110;0;;;;;neznáme
+Nastavenia;110;40111;0;;;;;neznáme
+Nastavenia;111;40112;0;;;;;neznáme
+Nastavenia;112;40113;0;;;;;neznáme
+Nastavenia;113;40114;0;;;;;neznáme
+Nastavenia;114;40115;0;;;;;neznáme
+Nastavenia;115;40116;0;;;;;neznáme
+Nastavenia;116;40117;0;;;;;neznáme
+Nastavenia;117;40118;0;;;;;neznáme
+Nastavenia;118;40119;0;;;;;neznáme
+Nastavenia;119;40120;0;;;;;neznáme
+Nastavenia;120;40121;0;;;;;neznáme
+Nastavenia;121;40122;100;100;100;100;;neznáme
+Nastavenia;122;40123;50;50;50;50;;neznáme
+Nastavenia;123;40124;7;7;7;7;;neznáme
+Nastavenia;124;40125;4;4;4;4;;neznáme
+Nastavenia;125;40126;0;0;0;0;;neznáme
+Nastavenia;126;40127;60;60;60;60;;neznáme
+Nastavenia;127;40128;130;130;130;130;Boost 130 % z V3 (171 → 222 m³/h);odhad
+Nastavenia;128;40129;250;250;250;250;;neznáme
+Nastavenia;129;40130;70;70;70;70;Stupeň V2 = 70 % z V3 (119 m³/h);odhad
+Nastavenia;130;40131;42;42;42;42;Stupeň V1 = 42 % z V3 (71 m³/h);odhad
+Nastavenia;131;40132;0;0;0;0;;neznáme
+Nastavenia;132;40133;3;3;3;0;Zvolený prietok (6 = nedokumentované, hlási sa v Auto);manuál
+Nastavenia;133;40134;3;;;;Týždenný program, hodina 1 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;134;40135;2;;;;Týždenný program, hodina 2 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;135;40136;2;;;;Týždenný program, hodina 3 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;136;40137;2;;;;Týždenný program, hodina 4 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;137;40138;2;;;;Týždenný program, hodina 5 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;138;40139;2;;;;Týždenný program, hodina 6 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;139;40140;2;;;;Týždenný program, hodina 7 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;140;40141;3;;;;Týždenný program, hodina 8 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;141;40142;3;;;;Týždenný program, hodina 9 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;142;40143;3;;;;Týždenný program, hodina 10 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;143;40144;3;;;;Týždenný program, hodina 11 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;144;40145;3;;;;Týždenný program, hodina 12 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;145;40146;3;;;;Týždenný program, hodina 13 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;146;40147;3;;;;Týždenný program, hodina 14 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;147;40148;3;;;;Týždenný program, hodina 15 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;148;40149;3;;;;Týždenný program, hodina 16 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;149;40150;3;;;;Týždenný program, hodina 17 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;150;40151;3;;;;Týždenný program, hodina 18 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;151;40152;3;;;;Týždenný program, hodina 19 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;152;40153;3;;;;Týždenný program, hodina 20 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;153;40154;3;;;;Týždenný program, hodina 21 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;154;40155;3;;;;Týždenný program, hodina 22 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;155;40156;3;;;;Týždenný program, hodina 23 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;156;40157;2;;;;Týždenný program, hodina 24 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;157;40158;2;;;;Týždenný program, hodina 25 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;158;40159;2;;;;Týždenný program, hodina 26 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;159;40160;2;;;;Týždenný program, hodina 27 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;160;40161;2;;;;Týždenný program, hodina 28 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;161;40162;2;;;;Týždenný program, hodina 29 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;162;40163;2;;;;Týždenný program, hodina 30 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;163;40164;2;;;;Týždenný program, hodina 31 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;164;40165;3;;;;Týždenný program, hodina 32 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;165;40166;3;;;;Týždenný program, hodina 33 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;166;40167;3;;;;Týždenný program, hodina 34 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;167;40168;3;;;;Týždenný program, hodina 35 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;168;40169;3;;;;Týždenný program, hodina 36 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;169;40170;3;;;;Týždenný program, hodina 37 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;170;40171;3;;;;Týždenný program, hodina 38 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;171;40172;3;;;;Týždenný program, hodina 39 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;172;40173;3;;;;Týždenný program, hodina 40 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;173;40174;3;;;;Týždenný program, hodina 41 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;174;40175;3;;;;Týždenný program, hodina 42 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;175;40176;3;;;;Týždenný program, hodina 43 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;176;40177;3;;;;Týždenný program, hodina 44 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;177;40178;3;;;;Týždenný program, hodina 45 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;178;40179;3;;;;Týždenný program, hodina 46 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;179;40180;3;;;;Týždenný program, hodina 47 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;180;40181;2;;;;Týždenný program, hodina 48 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;181;40182;2;;;;Týždenný program, hodina 49 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;182;40183;2;;;;Týždenný program, hodina 50 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;183;40184;2;;;;Týždenný program, hodina 51 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;184;40185;2;;;;Týždenný program, hodina 52 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;185;40186;2;;;;Týždenný program, hodina 53 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;186;40187;2;;;;Týždenný program, hodina 54 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;187;40188;2;;;;Týždenný program, hodina 55 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;188;40189;3;;;;Týždenný program, hodina 56 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;189;40190;3;;;;Týždenný program, hodina 57 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;190;40191;3;;;;Týždenný program, hodina 58 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;191;40192;3;;;;Týždenný program, hodina 59 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;192;40193;3;;;;Týždenný program, hodina 60 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;193;40194;3;;;;Týždenný program, hodina 61 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;194;40195;3;;;;Týždenný program, hodina 62 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;195;40196;3;;;;Týždenný program, hodina 63 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;196;40197;3;;;;Týždenný program, hodina 64 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;197;40198;3;;;;Týždenný program, hodina 65 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;198;40199;3;;;;Týždenný program, hodina 66 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;199;40200;3;;;;Týždenný program, hodina 67 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;200;40201;3;;;;Týždenný program, hodina 68 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;201;40202;3;;;;Týždenný program, hodina 69 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;202;40203;3;;;;Týždenný program, hodina 70 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;203;40204;3;;;;Týždenný program, hodina 71 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;204;40205;2;;;;Týždenný program, hodina 72 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;205;40206;2;;;;Týždenný program, hodina 73 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;206;40207;2;;;;Týždenný program, hodina 74 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;207;40208;2;;;;Týždenný program, hodina 75 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;208;40209;2;;;;Týždenný program, hodina 76 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;209;40210;2;;;;Týždenný program, hodina 77 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;210;40211;2;;;;Týždenný program, hodina 78 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;211;40212;2;;;;Týždenný program, hodina 79 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;212;40213;3;;;;Týždenný program, hodina 80 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;213;40214;3;;;;Týždenný program, hodina 81 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;214;40215;3;;;;Týždenný program, hodina 82 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;215;40216;3;;;;Týždenný program, hodina 83 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;216;40217;3;;;;Týždenný program, hodina 84 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;217;40218;3;;;;Týždenný program, hodina 85 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;218;40219;3;;;;Týždenný program, hodina 86 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;219;40220;3;;;;Týždenný program, hodina 87 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;220;40221;3;;;;Týždenný program, hodina 88 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;221;40222;3;;;;Týždenný program, hodina 89 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;222;40223;3;;;;Týždenný program, hodina 90 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;223;40224;3;;;;Týždenný program, hodina 91 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;224;40225;3;;;;Týždenný program, hodina 92 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;225;40226;3;;;;Týždenný program, hodina 93 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;226;40227;3;;;;Týždenný program, hodina 94 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;227;40228;3;;;;Týždenný program, hodina 95 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;228;40229;2;;;;Týždenný program, hodina 96 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;229;40230;2;;;;Týždenný program, hodina 97 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;230;40231;2;;;;Týždenný program, hodina 98 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;231;40232;2;;;;Týždenný program, hodina 99 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;232;40233;2;;;;Týždenný program, hodina 100 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;233;40234;2;;;;Týždenný program, hodina 101 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;234;40235;2;;;;Týždenný program, hodina 102 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;235;40236;2;;;;Týždenný program, hodina 103 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;236;40237;3;;;;Týždenný program, hodina 104 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;237;40238;3;;;;Týždenný program, hodina 105 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;238;40239;3;;;;Týždenný program, hodina 106 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;239;40240;3;;;;Týždenný program, hodina 107 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;240;40241;3;;;;Týždenný program, hodina 108 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;241;40242;3;;;;Týždenný program, hodina 109 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;242;40243;3;;;;Týždenný program, hodina 110 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;243;40244;3;;;;Týždenný program, hodina 111 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;244;40245;3;;;;Týždenný program, hodina 112 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;245;40246;3;;;;Týždenný program, hodina 113 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;246;40247;3;;;;Týždenný program, hodina 114 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;247;40248;3;;;;Týždenný program, hodina 115 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;248;40249;3;;;;Týždenný program, hodina 116 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;249;40250;3;;;;Týždenný program, hodina 117 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;250;40251;3;;;;Týždenný program, hodina 118 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;251;40252;3;;;;Týždenný program, hodina 119 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;252;40253;2;;;;Týždenný program, hodina 120 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;253;40254;2;;;;Týždenný program, hodina 121 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;254;40255;2;;;;Týždenný program, hodina 122 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;255;40256;2;;;;Týždenný program, hodina 123 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;256;40257;2;;;;Týždenný program, hodina 124 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;257;40258;2;;;;Týždenný program, hodina 125 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;258;40259;2;;;;Týždenný program, hodina 126 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;259;40260;2;;;;Týždenný program, hodina 127 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;260;40261;2;;;;Týždenný program, hodina 128 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;261;40262;2;;;;Týždenný program, hodina 129 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;262;40263;3;;;;Týždenný program, hodina 130 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;263;40264;3;;;;Týždenný program, hodina 131 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;264;40265;3;;;;Týždenný program, hodina 132 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;265;40266;3;;;;Týždenný program, hodina 133 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;266;40267;3;;;;Týždenný program, hodina 134 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;267;40268;3;;;;Týždenný program, hodina 135 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;268;40269;3;;;;Týždenný program, hodina 136 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;269;40270;3;;;;Týždenný program, hodina 137 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;270;40271;3;;;;Týždenný program, hodina 138 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;271;40272;3;;;;Týždenný program, hodina 139 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;272;40273;3;;;;Týždenný program, hodina 140 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;273;40274;3;;;;Týždenný program, hodina 141 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;274;40275;3;;;;Týždenný program, hodina 142 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;275;40276;3;;;;Týždenný program, hodina 143 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;276;40277;2;;;;Týždenný program, hodina 144 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;277;40278;2;;;;Týždenný program, hodina 145 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;278;40279;2;;;;Týždenný program, hodina 146 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;279;40280;2;;;;Týždenný program, hodina 147 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;280;40281;2;;;;Týždenný program, hodina 148 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;281;40282;2;;;;Týždenný program, hodina 149 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;282;40283;2;;;;Týždenný program, hodina 150 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;283;40284;2;;;;Týždenný program, hodina 151 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;284;40285;2;;;;Týždenný program, hodina 152 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;285;40286;2;;;;Týždenný program, hodina 153 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;286;40287;3;;;;Týždenný program, hodina 154 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;287;40288;3;;;;Týždenný program, hodina 155 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;288;40289;3;;;;Týždenný program, hodina 156 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;289;40290;3;;;;Týždenný program, hodina 157 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;290;40291;3;;;;Týždenný program, hodina 158 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;291;40292;3;;;;Týždenný program, hodina 159 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;292;40293;3;;;;Týždenný program, hodina 160 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;293;40294;3;;;;Týždenný program, hodina 161 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;294;40295;3;;;;Týždenný program, hodina 162 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;295;40296;3;;;;Týždenný program, hodina 163 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;296;40297;3;;;;Týždenný program, hodina 164 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;297;40298;3;;;;Týždenný program, hodina 165 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;298;40299;3;;;;Týždenný program, hodina 166 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;299;40300;3;;;;Týždenný program, hodina 167 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;300;40301;2;;;;Týždenný program, hodina 168 zo 168 (2 = V2, 3 = V3);odhad
+Nastavenia;301;40302;2;;;;;neznáme
+Nastavenia;302;40303;0;;;;;neznáme
+Nastavenia;303;40304;0;;;;;neznáme
+Nastavenia;304;40305;1;;;;;neznáme
+Nastavenia;305;40306;0;;;;;neznáme
+Nastavenia;306;40307;10;;;;;neznáme
+Nastavenia;307;40308;0;;;;;neznáme
+Nastavenia;308;40309;0;;;;;neznáme
+Nastavenia;309;40310;0;;;;;neznáme
+Nastavenia;310;40311;0;;;;;neznáme
+Nastavenia;311;40312;0;;;;;neznáme
+Nastavenia;312;40313;0;;;;;neznáme
+Nastavenia;313;40314;0;;;;;neznáme
+Nastavenia;314;40315;0;;;;;neznáme
+Nastavenia;315;40316;0;;;;;neznáme
+Nastavenia;316;40317;0;;;;;neznáme
+Nastavenia;317;40318;0;;;;;neznáme
+Nastavenia;318;40319;0;;;;;neznáme
+Nastavenia;319;40320;0;;;;;neznáme
+Nastavenia;320;40321;0;;;;;neznáme
+Nastavenia;321;40322;0;;;;;neznáme
+Nastavenia;322;40323;0;;;;;neznáme
+Nastavenia;323;40324;0;;;;;neznáme
+Nastavenia;324;40325;0;;;;;neznáme
+Nastavenia;325;40326;0;;;;;neznáme
+Nastavenia;326;40327;0;;;;;neznáme
+Nastavenia;327;40328;0;;;;;neznáme
+Nastavenia;328;40329;0;;;;;neznáme
+Nastavenia;329;40330;0;;;;;neznáme
+Nastavenia;330;40331;0;;;;;neznáme
+Nastavenia;331;40332;0;;;;;neznáme
+Nastavenia;332;40333;0;;;;;neznáme
+Nastavenia;333;40334;0;;;;;neznáme
+Nastavenia;334;40335;0;;;;;neznáme
+Nastavenia;335;40336;0;;;;;neznáme
+Nastavenia;336;40337;0;;;;;neznáme
+Nastavenia;337;40338;0;;;;;neznáme
+Nastavenia;338;40339;0;;;;;neznáme
+Nastavenia;339;40340;0;;;;;neznáme
+Nastavenia;340;40341;0;;;;;neznáme
+Nastavenia;341;40342;0;;;;;neznáme
+Nastavenia;342;40343;0;;;;;neznáme
+Nastavenia;343;40344;0;;;;;neznáme
+Nastavenia;344;40345;0;;;;;neznáme
+Nastavenia;345;40346;0;;;;;neznáme
+Nastavenia;346;40347;0;;;;;neznáme
+Nastavenia;347;40348;0;;;;;neznáme
+Nastavenia;348;40349;0;;;;;neznáme
+Nastavenia;349;40350;0;;;;;neznáme
+Nastavenia;350;40351;0;;;;;neznáme
+Nastavenia;351;40352;0;;;;;neznáme
+Nastavenia;352;40353;0;;;;;neznáme
+Nastavenia;353;40354;0;;;;;neznáme
+Nastavenia;354;40355;0;;;;;neznáme
+Nastavenia;355;40356;0;;;;;neznáme
+Nastavenia;356;40357;0;;;;;neznáme
+Nastavenia;357;40358;0;;;;;neznáme
+Nastavenia;358;40359;0;;;;;neznáme
+Nastavenia;359;40360;0;;;;;neznáme
+Nastavenia;360;40361;0;;;;;neznáme
+Nastavenia;361;40362;0;;;;;neznáme
+Nastavenia;362;40363;0;;;;;neznáme
+Nastavenia;363;40364;0;;;;;neznáme
+Nastavenia;364;40365;0;;;;;neznáme
+Nastavenia;365;40366;0;;;;;neznáme
+Nastavenia;366;40367;0;;;;;neznáme
+Nastavenia;367;40368;0;;;;;neznáme
+Nastavenia;368;40369;0;;;;;neznáme
+Nastavenia;369;40370;0;;;;;neznáme
+Nastavenia;370;40371;0;;;;;neznáme
+Nastavenia;371;40372;0;;;;;neznáme
+Nastavenia;372;40373;0;;;;;neznáme
+Nastavenia;373;40374;0;;;;;neznáme
+Nastavenia;374;40375;0;;;;;neznáme
+Nastavenia;375;40376;0;;;;;neznáme
+Nastavenia;376;40377;0;;;;;neznáme
+Nastavenia;377;40378;0;;;;;neznáme
+Nastavenia;378;40379;0;;;;;neznáme
+Nastavenia;379;40380;0;;;;;neznáme
+Nastavenia;380;40381;0;;;;;neznáme
+Nastavenia;381;40382;0;;;;;neznáme
+Nastavenia;382;40383;0;;;;;neznáme
+Nastavenia;383;40384;0;;;;;neznáme
+Nastavenia;384;40385;0;;;;;neznáme
+Nastavenia;385;40386;0;;;;;neznáme
+Nastavenia;386;40387;0;;;;;neznáme
+Nastavenia;387;40388;0;;;;;neznáme
+Nastavenia;388;40389;0;;;;;neznáme
+Nastavenia;389;40390;0;;;;;neznáme
+Nastavenia;390;40391;0;;;;;neznáme
+Nastavenia;391;40392;0;;;;;neznáme
+Nastavenia;392;40393;0;;;;;neznáme
+Nastavenia;393;40394;0;;;;;neznáme
+Nastavenia;394;40395;0;;;;;neznáme
+Nastavenia;395;40396;0;;;;;neznáme
+Nastavenia;396;40397;0;;;;;neznáme
+Nastavenia;397;40398;0;;;;;neznáme
+Nastavenia;398;40399;0;;;;;neznáme
+Nastavenia;399;40400;0;;;;;neznáme
+Nastavenia;400;40401;0;;;;;neznáme
+Nastavenia;401;40402;0;;;;;neznáme
+Nastavenia;402;40403;0;;;;;neznáme
+Nastavenia;403;40404;0;;;;;neznáme
+Nastavenia;404;40405;0;;;;;neznáme
+Nastavenia;405;40406;0;;;;;neznáme
+Nastavenia;406;40407;0;;;;;neznáme
+Nastavenia;407;40408;0;;;;;neznáme
+Nastavenia;408;40409;0;;;;;neznáme
+Nastavenia;409;40410;0;;;;;neznáme
+Nastavenia;410;40411;0;;;;;neznáme
+Nastavenia;411;40412;0;;;;;neznáme
+Nastavenia;412;40413;0;;;;;neznáme
+Nastavenia;413;40414;0;;;;;neznáme
+Nastavenia;414;40415;0;;;;;neznáme
+Nastavenia;415;40416;0;;;;;neznáme
+Nastavenia;416;40417;0;;;;;neznáme
+Nastavenia;417;40418;0;;;;;neznáme
+Nastavenia;418;40419;0;;;;;neznáme
+Nastavenia;419;40420;0;;;;;neznáme
+Nastavenia;420;40421;0;;;;;neznáme
+Nastavenia;421;40422;0;;;;;neznáme
+Nastavenia;422;40423;0;;;;;neznáme
+Nastavenia;423;40424;0;;;;;neznáme
+Nastavenia;424;40425;0;;;;;neznáme
+Nastavenia;425;40426;0;;;;;neznáme
+Nastavenia;426;40427;0;;;;;neznáme
+Nastavenia;427;40428;0;;;;;neznáme
+Nastavenia;428;40429;0;;;;;neznáme
+Nastavenia;429;40430;0;;;;;neznáme
+Nastavenia;430;40431;0;;;;;neznáme
+Nastavenia;431;40432;0;;;;;neznáme
+Nastavenia;432;40433;0;;;;;neznáme
+Nastavenia;433;40434;0;;;;;neznáme
+Nastavenia;434;40435;0;;;;;neznáme
+Nastavenia;435;40436;0;;;;;neznáme
+Nastavenia;436;40437;0;;;;;neznáme
+Nastavenia;437;40438;0;;;;;neznáme
+Nastavenia;438;40439;0;;;;;neznáme
+Nastavenia;439;40440;0;;;;;neznáme
+Nastavenia;440;40441;0;;;;;neznáme
+Nastavenia;441;40442;0;;;;;neznáme
+Nastavenia;442;40443;0;;;;;neznáme
+Nastavenia;443;40444;0;;;;;neznáme
+Nastavenia;444;40445;0;;;;;neznáme
+Nastavenia;445;40446;0;;;;;neznáme
+Nastavenia;446;40447;0;;;;;neznáme
+Nastavenia;447;40448;0;;;;;neznáme
+Nastavenia;448;40449;0;;;;;neznáme
+Nastavenia;449;40450;0;;;;;neznáme
+Nastavenia;450;40451;0;;;;;neznáme
+Nastavenia;451;40452;0;;;;;neznáme
+Nastavenia;452;40453;0;;;;;neznáme
+Nastavenia;453;40454;0;;;;;neznáme
+Nastavenia;454;40455;0;;;;;neznáme
+Nastavenia;455;40456;0;;;;;neznáme
+Nastavenia;456;40457;0;;;;;neznáme
+Nastavenia;457;40458;0;;;;;neznáme
+Nastavenia;458;40459;0;;;;;neznáme
+Nastavenia;459;40460;0;;;;;neznáme
+Nastavenia;460;40461;0;;;;;neznáme
+Nastavenia;461;40462;0;;;;;neznáme
+Nastavenia;462;40463;0;;;;;neznáme
+Nastavenia;463;40464;0;;;;;neznáme
+Nastavenia;464;40465;0;;;;;neznáme
+Nastavenia;465;40466;0;;;;;neznáme
+Nastavenia;466;40467;0;;;;;neznáme
+Nastavenia;467;40468;0;;;;;neznáme
+Nastavenia;468;40469;0;;;;;neznáme
+Nastavenia;469;40470;0;;;;;neznáme
+Nastavenia;470;40471;0;;;;;neznáme
+Nastavenia;471;40472;0;;;;;neznáme
+Nastavenia;472;40473;0;;;;;neznáme
+Nastavenia;473;40474;0;;;;;neznáme
+Nastavenia;474;40475;0;;;;;neznáme
+Nastavenia;475;40476;0;;;;;neznáme
+Nastavenia;476;40477;0;;;;;neznáme
+Nastavenia;477;40478;0;;;;;neznáme
+Nastavenia;478;40479;0;;;;;neznáme
+Nastavenia;479;40480;0;;;;;neznáme
+Nastavenia;480;40481;0;;;;;neznáme
+Nastavenia;481;40482;0;;;;;neznáme
+Nastavenia;482;40483;0;;;;;neznáme
+Nastavenia;483;40484;0;;;;;neznáme
+Nastavenia;484;40485;0;;;;;neznáme
+Nastavenia;485;40486;0;;;;;neznáme
+Nastavenia;486;40487;0;;;;;neznáme
+Nastavenia;487;40488;0;;;;;neznáme
+Nastavenia;488;40489;0;;;;;neznáme
+Nastavenia;489;40490;0;;;;;neznáme
+Nastavenia;490;40491;0;;;;;neznáme
+Nastavenia;491;40492;0;;;;;neznáme
+Nastavenia;492;40493;0;;;;;neznáme
+Nastavenia;493;40494;0;;;;;neznáme
+Nastavenia;494;40495;0;;;;;neznáme
+Nastavenia;495;40496;0;;;;;neznáme
+Nastavenia;496;40497;0;;;;;neznáme
+Nastavenia;497;40498;0;;;;;neznáme
+Nastavenia;498;40499;0;;;;;neznáme
+Nastavenia;499;40500;0;;;;;neznáme
+Nastavenia;500;40501;0;;;;;neznáme
+Nastavenia;501;40502;0;;;;;neznáme
+Nastavenia;502;40503;0;;;;;neznáme
+Nastavenia;503;40504;0;;;;;neznáme
+Nastavenia;504;40505;0;;;;;neznáme
+Nastavenia;505;40506;0;;;;;neznáme
+Nastavenia;506;40507;0;;;;;neznáme
+Nastavenia;507;40508;0;;;;;neznáme
+Nastavenia;508;40509;0;;;;;neznáme
+Nastavenia;509;40510;0;;;;;neznáme
+Nastavenia;510;40511;0;;;;;neznáme
+Nastavenia;511;40512;0;;;;;neznáme
+Nastavenia;512;40513;0;;;;;neznáme
+Nastavenia;513;40514;0;;;;;neznáme
+Nastavenia;514;40515;0;;;;;neznáme
+Nastavenia;515;40516;0;;;;;neznáme
+Nastavenia;516;40517;0;;;;;neznáme
+Nastavenia;517;40518;0;;;;;neznáme
+Nastavenia;518;40519;0;;;;;neznáme
+Nastavenia;519;40520;0;;;;;neznáme
+Nastavenia;520;40521;0;;;;;neznáme
+Nastavenia;521;40522;0;;;;;neznáme
+Nastavenia;522;40523;0;;;;;neznáme
+Nastavenia;523;40524;0;;;;;neznáme
+Nastavenia;524;40525;0;;;;;neznáme
+Nastavenia;525;40526;0;;;;;neznáme
+Nastavenia;526;40527;0;;;;;neznáme
+Nastavenia;527;40528;0;;;;;neznáme
+Nastavenia;528;40529;0;;;;;neznáme
+Nastavenia;529;40530;0;;;;;neznáme
+Nastavenia;530;40531;0;;;;;neznáme
+Nastavenia;531;40532;0;;;;;neznáme
+Nastavenia;532;40533;0;;;;;neznáme
+Nastavenia;533;40534;0;;;;;neznáme
+Nastavenia;534;40535;0;;;;;neznáme
+Nastavenia;535;40536;0;;;;;neznáme
+Nastavenia;536;40537;0;;;;;neznáme
+Nastavenia;537;40538;0;;;;;neznáme
+Nastavenia;538;40539;0;;;;;neznáme
+Nastavenia;539;40540;0;;;;;neznáme
+Nastavenia;540;40541;0;;;;;neznáme
+Nastavenia;541;40542;0;;;;;neznáme
+Nastavenia;542;40543;0;;;;;neznáme
+Nastavenia;543;40544;0;;;;;neznáme
+Nastavenia;544;40545;0;;;;;neznáme
+Nastavenia;545;40546;0;;;;;neznáme
+Nastavenia;546;40547;0;;;;;neznáme
+Nastavenia;547;40548;0;;;;;neznáme
+Nastavenia;548;40549;0;;;;;neznáme
+Nastavenia;549;40550;0;;;;;neznáme
+Nastavenia;550;40551;0;;;;;neznáme
+Nastavenia;551;40552;0;;;;;neznáme
+Nastavenia;552;40553;0;;;;;neznáme
+Nastavenia;553;40554;0;;;;;neznáme
+Nastavenia;554;40555;0;;;;;neznáme
+Nastavenia;555;40556;0;;;;;neznáme
+Nastavenia;556;40557;0;;;;;neznáme
+Nastavenia;557;40558;0;;;;;neznáme
+Nastavenia;558;40559;0;;;;;neznáme
+Nastavenia;559;40560;0;;;;;neznáme
+Nastavenia;560;40561;0;;;;;neznáme
+Nastavenia;561;40562;0;;;;;neznáme
+Nastavenia;562;40563;0;;;;;neznáme
+Nastavenia;563;40564;0;;;;;neznáme
+Nastavenia;564;40565;0;;;;;neznáme
+Nastavenia;565;40566;0;;;;;neznáme
+Nastavenia;566;40567;0;;;;;neznáme
+Nastavenia;567;40568;0;;;;;neznáme
+Nastavenia;568;40569;0;;;;;neznáme
+Nastavenia;569;40570;0;;;;;neznáme
+Nastavenia;570;40571;0;;;;;neznáme
+Nastavenia;571;40572;0;;;;;neznáme
+Nastavenia;572;40573;0;;;;;neznáme
+Nastavenia;573;40574;0;;;;;neznáme
+Nastavenia;574;40575;0;;;;;neznáme
+Nastavenia;575;40576;0;;;;;neznáme
+Nastavenia;576;40577;0;;;;;neznáme
+Nastavenia;577;40578;0;;;;;neznáme
+Nastavenia;578;40579;0;;;;;neznáme
+Nastavenia;579;40580;0;;;;;neznáme
+Nastavenia;580;40581;0;;;;;neznáme
+Nastavenia;581;40582;0;;;;;neznáme
+Nastavenia;582;40583;0;;;;;neznáme
+Nastavenia;583;40584;0;;;;;neznáme
+Nastavenia;584;40585;0;;;;;neznáme
+Nastavenia;585;40586;0;;;;;neznáme
+Nastavenia;586;40587;0;;;;;neznáme
+Nastavenia;587;40588;0;;;;;neznáme
+Nastavenia;588;40589;0;;;;;neznáme
+Nastavenia;589;40590;0;;;;;neznáme
+Nastavenia;590;40591;0;;;;;neznáme
+Nastavenia;591;40592;0;;;;;neznáme
+Nastavenia;592;40593;0;;;;;neznáme
+Nastavenia;593;40594;0;;;;;neznáme
+Nastavenia;594;40595;0;;;;;neznáme
+Nastavenia;595;40596;0;;;;;neznáme
+Nastavenia;596;40597;0;;;;;neznáme
+Nastavenia;597;40598;0;;;;;neznáme
+Nastavenia;598;40599;0;;;;;neznáme
+Nastavenia;599;40600;0;;;;;neznáme
+Nastavenia;600;40601;0;;;;;neznáme
+Nastavenia;601;40602;0;;;;;neznáme
+Nastavenia;602;40603;0;;;;;neznáme
+Nastavenia;603;40604;0;;;;;neznáme
+Nastavenia;604;40605;0;;;;;neznáme
+Nastavenia;605;40606;0;;;;;neznáme
+Nastavenia;606;40607;0;;;;;neznáme
+Nastavenia;607;40608;0;;;;;neznáme
+Nastavenia;608;40609;0;;;;;neznáme
+Nastavenia;609;40610;0;;;;;neznáme
+Nastavenia;610;40611;0;;;;;neznáme
+Nastavenia;611;40612;0;;;;;neznáme
+Nastavenia;612;40613;0;;;;;neznáme
+Nastavenia;613;40614;0;;;;;neznáme
+Nastavenia;614;40615;0;;;;;neznáme
+Nastavenia;615;40616;0;;;;;neznáme
+Nastavenia;616;40617;0;;;;;neznáme
+Nastavenia;617;40618;0;;;;;neznáme
+Nastavenia;618;40619;0;;;;;neznáme
+Nastavenia;619;40620;0;;;;;neznáme
+Nastavenia;620;40621;0;;;;;neznáme
+Nastavenia;621;40622;0;;;;;neznáme
+Nastavenia;622;40623;0;;;;;neznáme
+Nastavenia;623;40624;0;;;;;neznáme
+Nastavenia;624;40625;0;;;;;neznáme
+Nastavenia;625;40626;0;;;;;neznáme
+Nastavenia;626;40627;0;;;;;neznáme
+Nastavenia;627;40628;0;;;;;neznáme
+Nastavenia;628;40629;0;;;;;neznáme
+Nastavenia;629;40630;0;;;;;neznáme
+Nastavenia;630;40631;0;;;;;neznáme
+Nastavenia;631;40632;0;;;;;neznáme
+Nastavenia;632;40633;0;;;;;neznáme
+Nastavenia;633;40634;0;;;;;neznáme
+Nastavenia;634;40635;0;;;;;neznáme
+Nastavenia;635;40636;0;;;;;neznáme
+Nastavenia;636;40637;0;;;;;neznáme
+Nastavenia;637;40638;0;;;;;neznáme
+Nastavenia;638;40639;0;;;;;neznáme
+Nastavenia;639;40640;0;;;;;neznáme
+Nastavenia;640;40641;0;;;;;neznáme
+Nastavenia;641;40642;0;;;;;neznáme
+Nastavenia;642;40643;0;;;;;neznáme
+Nastavenia;643;40644;0;;;;;neznáme
+Nastavenia;644;40645;0;;;;;neznáme
+Nastavenia;645;40646;0;;;;;neznáme
+Nastavenia;646;40647;0;;;;;neznáme
+Nastavenia;647;40648;0;;;;;neznáme
+Nastavenia;648;40649;0;;;;;neznáme
+Nastavenia;649;40650;0;;;;;neznáme
+Nastavenia;650;40651;0;;;;;neznáme
+Nastavenia;651;40652;0;;;;;neznáme
+Nastavenia;652;40653;0;;;;;neznáme
+Nastavenia;653;40654;0;;;;;neznáme
+Nastavenia;654;40655;0;;;;;neznáme
+Nastavenia;655;40656;0;;;;;neznáme
+Nastavenia;656;40657;0;;;;;neznáme
+Nastavenia;657;40658;0;;;;;neznáme
+Nastavenia;658;40659;0;;;;;neznáme
+Nastavenia;659;40660;0;;;;;neznáme
+Nastavenia;660;40661;0;;;;;neznáme
+Nastavenia;661;40662;0;;;;;neznáme
+Nastavenia;662;40663;0;;;;;neznáme
+Nastavenia;663;40664;0;;;;;neznáme
+Nastavenia;664;40665;0;;;;;neznáme
+Nastavenia;665;40666;0;;;;;neznáme
+Nastavenia;666;40667;0;;;;;neznáme
+Nastavenia;667;40668;0;;;;;neznáme
+Nastavenia;668;40669;0;;;;;neznáme
+Nastavenia;669;40670;0;;;;;neznáme
+Nastavenia;670;40671;0;;;;;neznáme
+Nastavenia;671;40672;0;;;;;neznáme
+Nastavenia;672;40673;0;;;;;neznáme
+Nastavenia;673;40674;0;;;;;neznáme
+Nastavenia;674;40675;0;;;;;neznáme
+Nastavenia;675;40676;0;;;;;neznáme
+Nastavenia;676;40677;0;;;;;neznáme
+Nastavenia;677;40678;0;;;;;neznáme
+Nastavenia;678;40679;0;;;;;neznáme
+Nastavenia;679;40680;0;;;;;neznáme
+Nastavenia;680;40681;0;;;;;neznáme
+Nastavenia;681;40682;0;;;;;neznáme
+Nastavenia;682;40683;0;;;;;neznáme
+Nastavenia;683;40684;0;;;;;neznáme
+Nastavenia;684;40685;0;;;;;neznáme
+Nastavenia;685;40686;0;;;;;neznáme
+Nastavenia;686;40687;0;;;;;neznáme
+Nastavenia;687;40688;0;;;;;neznáme
+Nastavenia;688;40689;0;;;;;neznáme
+Nastavenia;689;40690;0;;;;;neznáme
+Nastavenia;690;40691;0;;;;;neznáme
+Nastavenia;691;40692;0;;;;;neznáme
+Nastavenia;692;40693;0;;;;;neznáme
+Nastavenia;693;40694;0;;;;;neznáme
+Nastavenia;694;40695;0;;;;;neznáme
+Nastavenia;695;40696;0;;;;;neznáme
+Nastavenia;696;40697;0;;;;;neznáme
+Nastavenia;697;40698;0;;;;;neznáme
+Nastavenia;698;40699;0;;;;;neznáme
+Nastavenia;699;40700;0;;;;;neznáme
+Nastavenia;700;40701;0;;;;;neznáme
+Nastavenia;701;40702;0;;;;;neznáme
+Nastavenia;702;40703;0;;;;;neznáme
+Nastavenia;703;40704;0;;;;;neznáme
+Nastavenia;704;40705;0;;;;;neznáme
+Nastavenia;705;40706;0;;;;;neznáme
+Nastavenia;706;40707;0;;;;;neznáme
+Nastavenia;707;40708;0;;;;;neznáme
+Nastavenia;708;40709;0;;;;;neznáme
+Nastavenia;709;40710;0;;;;;neznáme
+Nastavenia;710;40711;0;;;;;neznáme
+Nastavenia;711;40712;0;;;;;neznáme
+Nastavenia;712;40713;0;;;;;neznáme
+Nastavenia;713;40714;0;;;;;neznáme
+Nastavenia;714;40715;0;;;;;neznáme
+Nastavenia;715;40716;0;;;;;neznáme
+Nastavenia;716;40717;0;;;;;neznáme
+Nastavenia;717;40718;0;;;;;neznáme
+Nastavenia;718;40719;0;;;;;neznáme
+Nastavenia;719;40720;0;;;;;neznáme
+Nastavenia;720;40721;0;;;;;neznáme
+Nastavenia;721;40722;0;;;;;neznáme
+Nastavenia;722;40723;0;;;;;neznáme
+Nastavenia;723;40724;0;;;;;neznáme
+Nastavenia;724;40725;0;;;;;neznáme
+Nastavenia;725;40726;0;;;;;neznáme
+Nastavenia;726;40727;0;;;;;neznáme
+Nastavenia;727;40728;0;;;;;neznáme
+Nastavenia;728;40729;0;;;;;neznáme
+Nastavenia;729;40730;0;;;;;neznáme
+Nastavenia;730;40731;0;;;;;neznáme
+Nastavenia;731;40732;0;;;;;neznáme
+Nastavenia;732;40733;0;;;;;neznáme
+Nastavenia;733;40734;0;;;;;neznáme
+Nastavenia;734;40735;0;;;;;neznáme
+Nastavenia;735;40736;0;;;;;neznáme
+Nastavenia;736;40737;0;;;;;neznáme
+Nastavenia;737;40738;0;;;;;neznáme
+Nastavenia;738;40739;0;;;;;neznáme
+Nastavenia;739;40740;0;;;;;neznáme
+Nastavenia;740;40741;0;;;;;neznáme
+Nastavenia;741;40742;0;;;;;neznáme
+Nastavenia;742;40743;0;;;;;neznáme
+Nastavenia;743;40744;0;;;;;neznáme
+Nastavenia;744;40745;0;;;;;neznáme
+Nastavenia;745;40746;0;;;;;neznáme
+Nastavenia;746;40747;0;;;;;neznáme
+Nastavenia;747;40748;0;;;;;neznáme
+Nastavenia;748;40749;0;;;;;neznáme
+Nastavenia;749;40750;0;;;;;neznáme
+Nastavenia;750;40751;0;;;;;neznáme
+Nastavenia;751;40752;0;;;;;neznáme
+Nastavenia;752;40753;0;;;;;neznáme
+Nastavenia;753;40754;0;;;;;neznáme
+Nastavenia;754;40755;0;;;;;neznáme
+Nastavenia;755;40756;0;;;;;neznáme
+Nastavenia;756;40757;0;;;;;neznáme
+Nastavenia;757;40758;0;;;;;neznáme
+Nastavenia;758;40759;0;;;;;neznáme
+Nastavenia;759;40760;0;;;;;neznáme
+Nastavenia;760;40761;0;;;;;neznáme
+Nastavenia;761;40762;0;;;;;neznáme
+Nastavenia;762;40763;0;;;;;neznáme
+Nastavenia;763;40764;0;;;;;neznáme
+Nastavenia;764;40765;0;;;;;neznáme
+Nastavenia;765;40766;0;;;;;neznáme
+Nastavenia;766;40767;0;;;;;neznáme
+Nastavenia;767;40768;0;;;;;neznáme
+Nastavenia;768;40769;0;;;;;neznáme
+Nastavenia;769;40770;0;;;;;neznáme
+Nastavenia;770;40771;0;;;;;neznáme
+Nastavenia;771;40772;0;;;;;neznáme
+Nastavenia;772;40773;0;;;;;neznáme
+Nastavenia;773;40774;0;;;;;neznáme
+Nastavenia;774;40775;0;;;;;neznáme
+Nastavenia;775;40776;0;;;;;neznáme
+Nastavenia;776;40777;0;;;;;neznáme
+Nastavenia;777;40778;0;;;;;neznáme
+Nastavenia;778;40779;0;;;;;neznáme
+Nastavenia;779;40780;0;;;;;neznáme
+Nastavenia;780;40781;0;;;;;neznáme
+Nastavenia;781;40782;0;;;;;neznáme
+Nastavenia;782;40783;0;;;;;neznáme
+Nastavenia;783;40784;0;;;;;neznáme
+Nastavenia;784;40785;0;;;;;neznáme
+Nastavenia;785;40786;0;;;;;neznáme
+Nastavenia;786;40787;0;;;;;neznáme
+Nastavenia;787;40788;0;;;;;neznáme
+Nastavenia;788;40789;0;;;;;neznáme
+Nastavenia;789;40790;0;;;;;neznáme
+Nastavenia;790;40791;0;;;;;neznáme
+Nastavenia;791;40792;0;;;;;neznáme
+Nastavenia;792;40793;0;;;;;neznáme
+Nastavenia;793;40794;0;;;;;neznáme
+Nastavenia;794;40795;0;;;;;neznáme
+Nastavenia;795;40796;0;;;;;neznáme
+Nastavenia;796;40797;0;;;;;neznáme
+Nastavenia;797;40798;0;;;;;neznáme
+Nastavenia;798;40799;0;;;;;neznáme
+Nastavenia;799;40800;0;;;;;neznáme
+Nastavenia;800;40801;0;;;;;neznáme
+Nastavenia;801;40802;0;;;;;neznáme
+Nastavenia;802;40803;0;;;;;neznáme
+Nastavenia;803;40804;0;;;;;neznáme
+Nastavenia;804;40805;0;;;;;neznáme
+Nastavenia;805;40806;0;;;;;neznáme
+Nastavenia;806;40807;0;;;;;neznáme
+Nastavenia;807;40808;0;;;;;neznáme
+Nastavenia;808;40809;0;;;;;neznáme
+Nastavenia;809;40810;0;;;;;neznáme
+Nastavenia;810;40811;0;;;;;neznáme
+Nastavenia;811;40812;0;;;;;neznáme
+Nastavenia;812;40813;0;;;;;neznáme
+Nastavenia;813;40814;0;;;;;neznáme
+Nastavenia;814;40815;0;;;;;neznáme
+Nastavenia;815;40816;0;;;;;neznáme
+Nastavenia;816;40817;0;;;;;neznáme
+Nastavenia;817;40818;0;;;;;neznáme
+Nastavenia;818;40819;0;;;;;neznáme
+Nastavenia;819;40820;0;;;;;neznáme
+Nastavenia;820;40821;0;;;;;neznáme
+Nastavenia;821;40822;0;;;;;neznáme
+Nastavenia;822;40823;0;;;;;neznáme
+Nastavenia;823;40824;0;;;;;neznáme
+Nastavenia;824;40825;0;;;;;neznáme
+Nastavenia;825;40826;0;;;;;neznáme
+Nastavenia;826;40827;0;;;;;neznáme
+Nastavenia;827;40828;0;;;;;neznáme
+Nastavenia;828;40829;0;;;;;neznáme
+Nastavenia;829;40830;0;;;;;neznáme
+Nastavenia;830;40831;0;;;;;neznáme
+Nastavenia;831;40832;0;;;;;neznáme
+Nastavenia;832;40833;0;;;;;neznáme
+Nastavenia;833;40834;0;;;;;neznáme
+Nastavenia;834;40835;0;;;;;neznáme
+Nastavenia;835;40836;0;;;;;neznáme
+Nastavenia;836;40837;0;;;;;neznáme
+Nastavenia;837;40838;0;;;;;neznáme
+Nastavenia;838;40839;0;;;;;neznáme
+Nastavenia;839;40840;0;;;;;neznáme
+Nastavenia;840;40841;0;;;;;neznáme
+Nastavenia;841;40842;0;;;;;neznáme
+Nastavenia;842;40843;0;;;;;neznáme
+Nastavenia;843;40844;0;;;;;neznáme
+Nastavenia;844;40845;0;;;;;neznáme
+Nastavenia;845;40846;0;;;;;neznáme
+Nastavenia;846;40847;0;;;;;neznáme
+Nastavenia;847;40848;0;;;;;neznáme
+Nastavenia;848;40849;0;;;;;neznáme
+Nastavenia;849;40850;0;;;;;neznáme
+Nastavenia;850;40851;0;;;;;neznáme
+Nastavenia;851;40852;0;;;;;neznáme
+Nastavenia;852;40853;0;;;;;neznáme
+Nastavenia;853;40854;0;;;;;neznáme
+Nastavenia;854;40855;0;;;;;neznáme
+Nastavenia;855;40856;0;;;;;neznáme
+Nastavenia;856;40857;0;;;;;neznáme
+Nastavenia;857;40858;0;;;;;neznáme
+Nastavenia;858;40859;0;;;;;neznáme
+Nastavenia;859;40860;0;;;;;neznáme
+Nastavenia;860;40861;0;;;;;neznáme
+Nastavenia;861;40862;0;;;;;neznáme
+Nastavenia;862;40863;0;;;;;neznáme
+Nastavenia;863;40864;0;;;;;neznáme
+Nastavenia;864;40865;0;;;;;neznáme
+Nastavenia;865;40866;0;;;;;neznáme
+Nastavenia;866;40867;0;;;;;neznáme
+Nastavenia;867;40868;0;;;;;neznáme
+Nastavenia;868;40869;0;;;;;neznáme
+Nastavenia;869;40870;0;;;;;neznáme
+Nastavenia;870;40871;0;;;;;neznáme
+Nastavenia;871;40872;0;;;;;neznáme
+Nastavenia;872;40873;0;;;;;neznáme
+Nastavenia;873;40874;0;;;;;neznáme
+Nastavenia;874;40875;0;;;;;neznáme
+Nastavenia;875;40876;0;;;;;neznáme
+Nastavenia;876;40877;0;;;;;neznáme
+Nastavenia;877;40878;0;;;;;neznáme
+Nastavenia;878;40879;0;;;;;neznáme
+Nastavenia;879;40880;0;;;;;neznáme
+Nastavenia;880;40881;0;;;;;neznáme
+Nastavenia;881;40882;0;;;;;neznáme
+Nastavenia;882;40883;0;;;;;neznáme
+Nastavenia;883;40884;0;;;;;neznáme
+Nastavenia;884;40885;0;;;;;neznáme
+Nastavenia;885;40886;0;;;;;neznáme
+Nastavenia;886;40887;0;;;;;neznáme
+Nastavenia;887;40888;0;;;;;neznáme
+Nastavenia;888;40889;0;;;;;neznáme
+Nastavenia;889;40890;0;;;;;neznáme
+Nastavenia;890;40891;0;;;;;neznáme
+Nastavenia;891;40892;0;;;;;neznáme
+Nastavenia;892;40893;0;;;;;neznáme
+Nastavenia;893;40894;0;;;;;neznáme
+Nastavenia;894;40895;0;;;;;neznáme
+Nastavenia;895;40896;0;;;;;neznáme
+Nastavenia;896;40897;0;;;;;neznáme
+Nastavenia;897;40898;0;;;;;neznáme
+Nastavenia;898;40899;0;;;;;neznáme
+Nastavenia;899;40900;0;;;;;neznáme
+Nastavenia;900;40901;0;;;;;neznáme
+Nastavenia;901;40902;0;;;;;neznáme
+Nastavenia;902;40903;0;;;;;neznáme
+Nastavenia;903;40904;0;;;;;neznáme
+Nastavenia;904;40905;0;;;;;neznáme
+Nastavenia;905;40906;0;;;;;neznáme
+Nastavenia;906;40907;0;;;;;neznáme
+Nastavenia;907;40908;0;;;;;neznáme
+Nastavenia;908;40909;0;;;;;neznáme
+Nastavenia;909;40910;0;;;;;neznáme
+Nastavenia;910;40911;0;;;;;neznáme
+Nastavenia;911;40912;0;;;;;neznáme
+Nastavenia;912;40913;0;;;;;neznáme
+Nastavenia;913;40914;0;;;;;neznáme
+Nastavenia;914;40915;0;;;;;neznáme
+Nastavenia;915;40916;0;;;;;neznáme
+Nastavenia;916;40917;0;;;;;neznáme
+Nastavenia;917;40918;0;;;;;neznáme
+Nastavenia;918;40919;0;;;;;neznáme
+Nastavenia;919;40920;0;;;;;neznáme
+Nastavenia;920;40921;0;;;;;neznáme
+Nastavenia;921;40922;0;;;;;neznáme
+Nastavenia;922;40923;0;;;;;neznáme
+Nastavenia;923;40924;0;;;;;neznáme
+Nastavenia;924;40925;0;;;;;neznáme
+Nastavenia;925;40926;0;;;;;neznáme
+Nastavenia;926;40927;0;;;;;neznáme
+Nastavenia;927;40928;0;;;;;neznáme
+Nastavenia;928;40929;0;;;;;neznáme
+Nastavenia;929;40930;0;;;;;neznáme
+Nastavenia;930;40931;0;;;;;neznáme
+Nastavenia;931;40932;0;;;;;neznáme
+Nastavenia;932;40933;0;;;;;neznáme
+Nastavenia;933;40934;0;;;;;neznáme
+Nastavenia;934;40935;0;;;;;neznáme
+Nastavenia;935;40936;0;;;;;neznáme
+Nastavenia;936;40937;0;;;;;neznáme
+Nastavenia;937;40938;0;;;;;neznáme
+Nastavenia;938;40939;0;;;;;neznáme
+Nastavenia;939;40940;0;;;;;neznáme
+Nastavenia;940;40941;0;;;;;neznáme
+Nastavenia;941;40942;0;;;;;neznáme
+Nastavenia;942;40943;0;;;;;neznáme
+Nastavenia;943;40944;0;;;;;neznáme
+Nastavenia;944;40945;0;;;;;neznáme
+Nastavenia;945;40946;0;;;;;neznáme
+Nastavenia;946;40947;0;;;;;neznáme
+Nastavenia;947;40948;0;;;;;neznáme
+Nastavenia;948;40949;0;;;;;neznáme
+Nastavenia;949;40950;0;;;;;neznáme
+Nastavenia;950;40951;0;;;;;neznáme
+Nastavenia;951;40952;0;;;;;neznáme
+Nastavenia;952;40953;0;;;;;neznáme
+Nastavenia;953;40954;0;;;;;neznáme
+Nastavenia;954;40955;0;;;;;neznáme
+Nastavenia;955;40956;0;;;;;neznáme
+Nastavenia;956;40957;0;;;;;neznáme
+Nastavenia;957;40958;0;;;;;neznáme
+Nastavenia;958;40959;0;;;;;neznáme
+Nastavenia;959;40960;0;;;;;neznáme
+Nastavenia;960;40961;0;;;;;neznáme
+Nastavenia;961;40962;0;;;;;neznáme
+Nastavenia;962;40963;0;;;;;neznáme
+Nastavenia;963;40964;0;;;;;neznáme
+Nastavenia;964;40965;0;;;;;neznáme
+Nastavenia;965;40966;0;;;;;neznáme
+Nastavenia;966;40967;0;;;;;neznáme
+Nastavenia;967;40968;0;;;;;neznáme
+Nastavenia;968;40969;0;;;;;neznáme
+Nastavenia;969;40970;0;;;;;neznáme
+Nastavenia;970;40971;0;;;;;neznáme
+Nastavenia;971;40972;0;;;;;neznáme
+Nastavenia;972;40973;0;;;;;neznáme
+Nastavenia;973;40974;0;;;;;neznáme
+Nastavenia;974;40975;0;;;;;neznáme
+Nastavenia;975;40976;0;;;;;neznáme
+Nastavenia;976;40977;0;;;;;neznáme
+Nastavenia;977;40978;0;;;;;neznáme
+Nastavenia;978;40979;0;;;;;neznáme
+Nastavenia;979;40980;0;;;;;neznáme
+Nastavenia;980;40981;0;;;;;neznáme
+Nastavenia;981;40982;0;;;;;neznáme
+Nastavenia;982;40983;0;;;;;neznáme
+Nastavenia;983;40984;0;;;;;neznáme
+Nastavenia;984;40985;0;;;;;neznáme
+Nastavenia;985;40986;0;;;;;neznáme
+Nastavenia;986;40987;0;;;;;neznáme
+Nastavenia;987;40988;0;;;;;neznáme
+Nastavenia;988;40989;0;;;;;neznáme
+Nastavenia;989;40990;0;;;;;neznáme
+Nastavenia;990;40991;0;;;;;neznáme
+Nastavenia;991;40992;0;;;;;neznáme
+Nastavenia;992;40993;0;;;;;neznáme
+Nastavenia;993;40994;0;;;;;neznáme
+Nastavenia;994;40995;0;;;;;neznáme
+Nastavenia;995;40996;0;;;;;neznáme
+Nastavenia;996;40997;0;;;;;neznáme
+Nastavenia;997;40998;0;;;;;neznáme
+Nastavenia;998;40999;0;;;;;neznáme
+Nastavenia;999;41000;0;;;;;neznáme
+Nastavenia;1000;41001;0;;;;;neznáme
+Nastavenia;1001;41002;50;;;;;neznáme
+Nastavenia;1002;41003;120;;;;;neznáme
+Nastavenia;1003;41004;5;;;;;neznáme
+Nastavenia;1004;41005;5;;;;;neznáme
+Nastavenia;1005;41006;0;;;;;neznáme
+Nastavenia;1006;41007;0;;;;;neznáme
+Nastavenia;1007;41008;0;;;;;neznáme
+Nastavenia;1008;41009;0;;;;;neznáme
+Nastavenia;1009;41010;0;;;;;neznáme
+Nastavenia;1010;41011;0;;;;;neznáme
+Nastavenia;1011;41012;0;;;;;neznáme
+Nastavenia;1012;41013;0;;;;;neznáme
+Nastavenia;1013;41014;0;;;;;neznáme
+Nastavenia;1014;41015;0;;;;;neznáme
+Nastavenia;1015;41016;0;;;;;neznáme
+Nastavenia;1016;41017;0;;;;;neznáme
+Nastavenia;1017;41018;0;;;;;neznáme
+Nastavenia;1018;41019;0;;;;;neznáme
+Nastavenia;1019;41020;-60;;;;;neznáme
+Nastavenia;1020;41021;-30;;;;;neznáme
+Nastavenia;1021;41022;0;;;;;neznáme
+Nastavenia;1022;41023;30;;;;;neznáme
+Nastavenia;1023;41024;30;;;;;neznáme
+Nastavenia;1024;41025;42;;;;;neznáme
+Nastavenia;1025;41026;30;;;;;neznáme
+Nastavenia;1026;41027;90;;;;;neznáme
+Nastavenia;1027;41028;30;;;;;neznáme
+Nastavenia;1028;41029;1;;;;;neznáme
+Nastavenia;1029;41030;1;;;;;neznáme
+Nastavenia;1030;41031;8;;;;;neznáme
+Nastavenia;1031;41032;5;;;;;neznáme
+Nastavenia;1032;41033;0;;;;;neznáme
+Nastavenia;1033;41034;0;;;;;neznáme
+Nastavenia;1034;41035;130;;;;;neznáme
+Nastavenia;1035;41036;230;;;;;neznáme
+Nastavenia;1036;41037;30;;;;;neznáme
+Nastavenia;1037;41038;0;;;;;neznáme
+Nastavenia;1038;41039;0;;;;;neznáme
+Nastavenia;1039;41040;0;;;;;neznáme
+Nastavenia;1040;41041;0;;;;;neznáme
+Nastavenia;1041;41042;341;;;;;neznáme
+Nastavenia;1042;41043;429;;;;;neznáme
+Nastavenia;1043;41044;50;;;;;neznáme
+Nastavenia;1044;41045;5;;;;;neznáme
+Nastavenia;1045;41046;100;;;;;neznáme
+Nastavenia;1046;41047;30;;;;;neznáme
+Nastavenia;1047;41048;5;;;;;neznáme
+Nastavenia;1048;41049;70;;;;;neznáme
+Nastavenia;1049;41050;0;;;;;neznáme
+Nastavenia;1050;41051;253;;;;;neznáme
+Nastavenia;1051;41052;3667;;;;;neznáme
+Nastavenia;1052;41053;0;;;;;neznáme
+Nastavenia;1053;41054;253;;;;;neznáme
+Nastavenia;1054;41055;3667;;;;;neznáme
+Nastavenia;1055;41056;0;;;;;neznáme
+Nastavenia;1056;41057;0;;;;;neznáme
+Nastavenia;1057;41058;0;;;;;neznáme
+Nastavenia;1058;41059;0;;;;;neznáme
+Nastavenia;1059;41060;0;;;;;neznáme
+Nastavenia;1060;41061;0;;;;;neznáme
+Nastavenia;1061;41062;0;;;;;neznáme
+Nastavenia;1062;41063;0;;;;;neznáme
+Nastavenia;1063;41064;0;;;;;neznáme
+Nastavenia;1064;41065;0;;;;;neznáme
+Nastavenia;1065;41066;0;;;;;neznáme
+Nastavenia;1066;41067;0;;;;;neznáme
+Nastavenia;1067;41068;0;;;;;neznáme
+Nastavenia;1068;41069;0;;;;;neznáme
+Nastavenia;1069;41070;140;;;;Najmenší prietok V3 (m³/h);odhad
+Nastavenia;1070;41071;260;;;;Najväčší prietok V3 (m³/h);odhad
+Nastavenia;1071;41072;250;;;;;neznáme
+Nastavenia;1072;41073;0;;;;;neznáme
+Nastavenia;1073;41074;0;;;;;neznáme
+Nastavenia;1074;41075;0;;;;;neznáme
+Nastavenia;1075;41076;7;;;;;neznáme
+Nastavenia;1076;41077;140;;;;Tabuľka potenciometra 27, poloha 1/16: prietok V3 (m³/h);odhad
+Nastavenia;1077;41078;148;;;;Tabuľka potenciometra 27, poloha 2/16: prietok V3 (m³/h);odhad
+Nastavenia;1078;41079;156;;;;Tabuľka potenciometra 27, poloha 3/16: prietok V3 (m³/h);odhad
+Nastavenia;1079;41080;164;;;;Tabuľka potenciometra 27, poloha 4/16: prietok V3 (m³/h);odhad
+Nastavenia;1080;41081;171;;;;Tabuľka potenciometra 27, poloha 5/16: prietok V3 (m³/h);odhad
+Nastavenia;1081;41082;179;;;;Tabuľka potenciometra 27, poloha 6/16: prietok V3 (m³/h);odhad
+Nastavenia;1082;41083;187;;;;Tabuľka potenciometra 27, poloha 7/16: prietok V3 (m³/h);odhad
+Nastavenia;1083;41084;195;;;;Tabuľka potenciometra 27, poloha 8/16: prietok V3 (m³/h);odhad
+Nastavenia;1084;41085;203;;;;Tabuľka potenciometra 27, poloha 9/16: prietok V3 (m³/h);odhad
+Nastavenia;1085;41086;211;;;;Tabuľka potenciometra 27, poloha 10/16: prietok V3 (m³/h);odhad
+Nastavenia;1086;41087;219;;;;Tabuľka potenciometra 27, poloha 11/16: prietok V3 (m³/h);odhad
+Nastavenia;1087;41088;226;;;;Tabuľka potenciometra 27, poloha 12/16: prietok V3 (m³/h);odhad
+Nastavenia;1088;41089;234;;;;Tabuľka potenciometra 27, poloha 13/16: prietok V3 (m³/h);odhad
+Nastavenia;1089;41090;242;;;;Tabuľka potenciometra 27, poloha 14/16: prietok V3 (m³/h);odhad
+Nastavenia;1090;41091;250;;;;Tabuľka potenciometra 27, poloha 15/16: prietok V3 (m³/h);odhad
+Nastavenia;1091;41092;260;;;;Tabuľka potenciometra 27, poloha 16/16: prietok V3 (m³/h);odhad
+Nastavenia;1092;41093;60;;;;Tabuľka potenciometra 35, poloha 1/16: vlhkosť (%);odhad
+Nastavenia;1093;41094;62;;;;Tabuľka potenciometra 35, poloha 2/16: vlhkosť (%);odhad
+Nastavenia;1094;41095;64;;;;Tabuľka potenciometra 35, poloha 3/16: vlhkosť (%);odhad
+Nastavenia;1095;41096;66;;;;Tabuľka potenciometra 35, poloha 4/16: vlhkosť (%);odhad
+Nastavenia;1096;41097;68;;;;Tabuľka potenciometra 35, poloha 5/16: vlhkosť (%);odhad
+Nastavenia;1097;41098;70;;;;Tabuľka potenciometra 35, poloha 6/16: vlhkosť (%);odhad
+Nastavenia;1098;41099;72;;;;Tabuľka potenciometra 35, poloha 7/16: vlhkosť (%);odhad
+Nastavenia;1099;41100;74;;;;Tabuľka potenciometra 35, poloha 8/16: vlhkosť (%);odhad
+Nastavenia;1100;41101;76;;;;Tabuľka potenciometra 35, poloha 9/16: vlhkosť (%);odhad
+Nastavenia;1101;41102;78;;;;Tabuľka potenciometra 35, poloha 10/16: vlhkosť (%);odhad
+Nastavenia;1102;41103;80;;;;Tabuľka potenciometra 35, poloha 11/16: vlhkosť (%);odhad
+Nastavenia;1103;41104;82;;;;Tabuľka potenciometra 35, poloha 12/16: vlhkosť (%);odhad
+Nastavenia;1104;41105;84;;;;Tabuľka potenciometra 35, poloha 13/16: vlhkosť (%);odhad
+Nastavenia;1105;41106;86;;;;Tabuľka potenciometra 35, poloha 14/16: vlhkosť (%);odhad
+Nastavenia;1106;41107;88;;;;Tabuľka potenciometra 35, poloha 15/16: vlhkosť (%);odhad
+Nastavenia;1107;41108;90;;;;Tabuľka potenciometra 35, poloha 16/16: vlhkosť (%);odhad
+Nastavenia;1108;41109;1100;;;;Tabuľka potenciometra 35, poloha 1/16: VOC (ppm);odhad
+Nastavenia;1109;41110;1160;;;;Tabuľka potenciometra 35, poloha 2/16: VOC (ppm);odhad
+Nastavenia;1110;41111;1220;;;;Tabuľka potenciometra 35, poloha 3/16: VOC (ppm);odhad
+Nastavenia;1111;41112;1280;;;;Tabuľka potenciometra 35, poloha 4/16: VOC (ppm);odhad
+Nastavenia;1112;41113;1340;;;;Tabuľka potenciometra 35, poloha 5/16: VOC (ppm);odhad
+Nastavenia;1113;41114;1400;;;;Tabuľka potenciometra 35, poloha 6/16: VOC (ppm);odhad
+Nastavenia;1114;41115;1460;;;;Tabuľka potenciometra 35, poloha 7/16: VOC (ppm);odhad
+Nastavenia;1115;41116;1520;;;;Tabuľka potenciometra 35, poloha 8/16: VOC (ppm);odhad
+Nastavenia;1116;41117;1580;;;;Tabuľka potenciometra 35, poloha 9/16: VOC (ppm);odhad
+Nastavenia;1117;41118;1640;;;;Tabuľka potenciometra 35, poloha 10/16: VOC (ppm);odhad
+Nastavenia;1118;41119;1700;;;;Tabuľka potenciometra 35, poloha 11/16: VOC (ppm);odhad
+Nastavenia;1119;41120;1760;;;;Tabuľka potenciometra 35, poloha 12/16: VOC (ppm);odhad
+Nastavenia;1120;41121;1820;;;;Tabuľka potenciometra 35, poloha 13/16: VOC (ppm);odhad
+Nastavenia;1121;41122;1880;;;;Tabuľka potenciometra 35, poloha 14/16: VOC (ppm);odhad
+Nastavenia;1122;41123;1940;;;;Tabuľka potenciometra 35, poloha 15/16: VOC (ppm);odhad
+Nastavenia;1123;41124;2000;;;;Tabuľka potenciometra 35, poloha 16/16: VOC (ppm);odhad
+Nastavenia;1124;41125;0;;;;Tabuľka potenciometra 28, poloha 1/16: pomer prívod/odťah (%);odhad
+Nastavenia;1125;41126;4;;;;Tabuľka potenciometra 28, poloha 2/16: pomer prívod/odťah (%);odhad
+Nastavenia;1126;41127;8;;;;Tabuľka potenciometra 28, poloha 3/16: pomer prívod/odťah (%);odhad
+Nastavenia;1127;41128;12;;;;Tabuľka potenciometra 28, poloha 4/16: pomer prívod/odťah (%);odhad
+Nastavenia;1128;41129;16;;;;Tabuľka potenciometra 28, poloha 5/16: pomer prívod/odťah (%);odhad
+Nastavenia;1129;41130;20;;;;Tabuľka potenciometra 28, poloha 6/16: pomer prívod/odťah (%);odhad
+Nastavenia;1130;41131;24;;;;Tabuľka potenciometra 28, poloha 7/16: pomer prívod/odťah (%);odhad
+Nastavenia;1131;41132;28;;;;Tabuľka potenciometra 28, poloha 8/16: pomer prívod/odťah (%);odhad
+Nastavenia;1132;41133;-32;;;;Tabuľka potenciometra 28, poloha 9/16: pomer prívod/odťah (%);odhad
+Nastavenia;1133;41134;-28;;;;Tabuľka potenciometra 28, poloha 10/16: pomer prívod/odťah (%);odhad
+Nastavenia;1134;41135;-24;;;;Tabuľka potenciometra 28, poloha 11/16: pomer prívod/odťah (%);odhad
+Nastavenia;1135;41136;-20;;;;Tabuľka potenciometra 28, poloha 12/16: pomer prívod/odťah (%);odhad
+Nastavenia;1136;41137;-16;;;;Tabuľka potenciometra 28, poloha 13/16: pomer prívod/odťah (%);odhad
+Nastavenia;1137;41138;-12;;;;Tabuľka potenciometra 28, poloha 14/16: pomer prívod/odťah (%);odhad
+Nastavenia;1138;41139;-8;;;;Tabuľka potenciometra 28, poloha 15/16: pomer prívod/odťah (%);odhad
+Nastavenia;1139;41140;-4;;;;Tabuľka potenciometra 28, poloha 16/16: pomer prívod/odťah (%);odhad
+Nastavenia;1140;41141;120;;;;;neznáme
+Nastavenia;1141;41142;10;;;;;neznáme
+Nastavenia;1142;41143;25;;;;;neznáme
+Nastavenia;1143;41144;334;;;;;neznáme
+Nastavenia;1144;41145;418;;;;;neznáme
+Nastavenia;1145;41146;0;;;;;neznáme
+Nastavenia;1146;41147;1000;;;;;neznáme
+Nastavenia;1147;41148;0;;;;;neznáme
+Nastavenia;1148;41149;0;;;;;neznáme
+Nastavenia;1149;41150;10;;;;;neznáme
+Nastavenia;1150;41151;30;;;;;neznáme
+Nastavenia;1151;41152;500;;;;;neznáme
+Nastavenia;1152;41153;2;;;;;neznáme
+Nastavenia;1153;41154;100;;;;;neznáme
+Prepínače;0;1;0;0;0;0;Reset alarmu filtra;manuál
+Prepínače;1;2;0;0;0;0;;neznáme
+Prepínače;2;3;0;0;0;0;;neznáme
+Prepínače;3;4;0;0;0;0;;neznáme
+Prepínače;4;5;0;0;0;0;;neznáme
+Prepínače;5;6;1;1;1;1;;neznáme
+Prepínače;6;7;0;0;0;0;;neznáme
+Prepínače;7;8;0;0;0;0;Ručný by-pass;manuál
+Prepínače;8;9;1;1;1;1;Povoliť automatický by-pass;manuál
+Prepínače;9;10;0;0;0;0;Letný režim;manuál
+Prepínače;10;11;0;0;0;0;;neznáme
+Prepínače;11;12;0;0;0;0;;neznáme
+Prepínače;12;13;0;0;0;0;;neznáme
+Prepínače;13;14;0;0;0;0;;neznáme
+Prepínače;14;15;0;0;0;0;;neznáme
+Prepínače;15;16;1;1;1;1;;neznáme
+Prepínače;16;17;0;0;1;0;Ručný boost;manuál
+Prepínače;17;18;0;0;0;0;Snooze (stop na 1 h);manuál
+Prepínače;18;19;1;1;1;1;;neznáme
+Prepínače;19;20;0;0;0;0;;neznáme
+Prepínače;20;21;1;1;1;1;;neznáme
+Prepínače;21;22;1;1;1;1;;neznáme
+Prepínače;22;23;0;0;0;0;;neznáme
+Prepínače;23;24;0;0;0;0;;neznáme
+Prepínače;24;25;0;0;0;0;;neznáme
+Prepínače;25;26;1;1;1;0;Automatický režim;manuál
+Prepínače;26;27;0;0;0;0;;neznáme
+Prepínače;27;28;0;0;0;0;;neznáme
+Prepínače;28;29;0;0;0;0;;neznáme
+Prepínače;29;30;0;0;0;0;;neznáme
+Prepínače;30;31;0;0;0;0;;neznáme
+Prepínače;31;32;0;0;0;0;;neznáme
+Prepínače;32;33;0;0;0;0;;neznáme
+Prepínače;33;34;0;0;0;0;;neznáme
+Prepínače;34;35;0;0;0;0;;neznáme
+Prepínače;35;36;0;0;0;0;;neznáme
+Prepínače;36;37;0;0;0;0;;neznáme
+Prepínače;37;38;0;0;0;0;;neznáme
+Prepínače;38;39;0;0;0;0;;neznáme
+Prepínače;39;40;0;0;0;0;;neznáme
+Prepínače;40;41;0;0;0;0;;neznáme
+Prepínače;41;42;0;0;0;0;;neznáme
+Prepínače;42;43;0;0;0;0;;neznáme
+Prepínače;43;44;0;0;0;0;;neznáme
+Prepínače;44;45;0;0;0;0;;neznáme
+Prepínače;45;46;0;0;0;0;;neznáme
+Prepínače;46;47;0;0;0;0;;neznáme
+Prepínače;47;48;0;0;0;0;;neznáme
+Prepínače;48;49;0;0;0;0;;neznáme
+Prepínače;49;50;0;0;0;0;;neznáme
+Prepínače;50;51;0;0;0;0;;neznáme
+Prepínače;51;52;0;0;0;0;;neznáme
+Prepínače;52;53;0;0;0;0;;neznáme
+Prepínače;53;54;0;0;0;0;;neznáme
+Prepínače;54;55;0;0;0;0;;neznáme
+Prepínače;55;56;0;0;0;0;;neznáme
+Prepínače;56;57;0;0;0;0;;neznáme
+Prepínače;57;58;0;0;0;0;;neznáme
+Prepínače;58;59;0;0;0;0;;neznáme
+Prepínače;59;60;0;0;0;0;;neznáme
+Prepínače;60;61;0;0;0;0;;neznáme
+Prepínače;61;62;0;0;0;0;;neznáme
+Prepínače;62;63;0;0;0;0;;neznáme
+Prepínače;63;64;0;0;0;0;;neznáme
+Prepínače;64;65;0;0;0;0;;neznáme
+Prepínače;65;66;0;0;0;0;;neznáme
+Prepínače;66;67;0;0;0;0;;neznáme
+Prepínače;67;68;0;0;0;0;;neznáme
+Prepínače;68;69;0;0;0;0;;neznáme
+Prepínače;69;70;0;0;0;0;;neznáme
+Prepínače;70;71;0;0;0;0;;neznáme
+Prepínače;71;72;0;0;0;0;;neznáme
+Prepínače;72;73;0;0;0;0;;neznáme
+Prepínače;73;74;0;0;0;0;;neznáme
+Prepínače;74;75;0;0;0;0;;neznáme
+Prepínače;75;76;0;0;0;0;;neznáme
+Prepínače;76;77;0;0;0;0;;neznáme
+Prepínače;77;78;0;0;0;0;;neznáme
+Prepínače;78;79;0;0;0;0;;neznáme
+Prepínače;79;80;0;0;0;0;;neznáme
+Prepínače;80;81;0;0;0;0;;neznáme
+Prepínače;81;82;0;0;0;0;;neznáme
+Prepínače;82;83;0;0;0;0;;neznáme
+Prepínače;83;84;0;0;0;0;;neznáme
+Prepínače;84;85;0;0;0;0;;neznáme
+Prepínače;85;86;0;0;0;0;;neznáme
+Prepínače;86;87;0;0;0;0;;neznáme
+Prepínače;87;88;0;0;0;0;;neznáme
+Prepínače;88;89;0;0;0;0;;neznáme
+Prepínače;89;90;0;;;;;neznáme
+Prepínače;90;91;0;;;;;neznáme
+Prepínače;91;92;0;;;;;neznáme
+Prepínače;92;93;0;;;;;neznáme
+Prepínače;93;94;0;;;;;neznáme
+Prepínače;94;95;0;;;;;neznáme
+Prepínače;95;96;0;;;;;neznáme
+Prepínače;96;97;0;;;;;neznáme
+Prepínače;97;98;0;;;;;neznáme
+Prepínače;98;99;0;;;;;neznáme
+Prepínače;99;100;0;;;;;neznáme
+Prepínače;100;101;0;;;;;neznáme
+Prepínače;101;102;0;;;;;neznáme
+Prepínače;102;103;0;;;;;neznáme
+Prepínače;103;104;0;;;;;neznáme
+Prepínače;104;105;0;;;;;neznáme
+Prepínače;105;106;0;;;;;neznáme
+Prepínače;106;107;0;;;;;neznáme
+Prepínače;107;108;1;;;;;neznáme
+Prepínače;108;109;0;;;;;neznáme
+Prepínače;109;110;0;;;;;neznáme
+Prepínače;110;111;0;;;;;neznáme
+Prepínače;111;112;0;;;;;neznáme
+Prepínače;112;113;1;;;;;neznáme
+Prepínače;113;114;0;;;;;neznáme
+Prepínače;114;115;0;;;;;neznáme
+Prepínače;115;116;0;;;;;neznáme
+Stavy;0;10001;0;0;0;0;Aktívny alarm;manuál
+Stavy;1;10002;0;0;0;0;Alarm filtra;manuál
+Stavy;2;10003;0;0;0;0;;neznáme
+Stavy;3;10004;0;0;0;0;;neznáme
+Stavy;4;10005;0;0;0;0;;neznáme
+Stavy;5;10006;1;1;1;1;;neznáme
+Stavy;6;10007;0;0;0;0;Porucha: snímač odťah;manuál
+Stavy;7;10008;0;0;0;0;Porucha: snímač odpadový;manuál
+Stavy;8;10009;0;0;0;0;Porucha: snímač vonku;manuál
+Stavy;9;10010;0;0;0;0;Porucha: snímač prívod;manuál
+Stavy;10;10011;0;0;0;0;Porucha: ventilátor odťah;manuál
+Stavy;11;10012;0;0;0;0;Porucha: ventilátor prívod;manuál
+Stavy;12;10013;1;1;1;1;;neznáme
+Stavy;13;10014;0;0;0;0;;neznáme
+Stavy;14;10015;1;1;1;1;;neznáme
+Stavy;15;10016;0;0;0;0;Automatický by-pass aktívny;manuál
+Stavy;16;10017;0;0;0;0;;neznáme
+Stavy;17;10018;0;0;0;0;;neznáme
+Stavy;18;10019;0;0;0;0;;neznáme
+Stavy;19;10020;0;0;0;0;;neznáme
+Stavy;20;10021;0;0;0;0;;neznáme
+Stavy;21;10022;1;1;1;1;;neznáme
+Stavy;22;10023;1;1;1;1;;neznáme
+Stavy;23;10024;0;0;0;0;;neznáme
+Stavy;24;10025;0;0;0;0;;neznáme
+Stavy;25;10026;1;1;1;1;;neznáme
+Stavy;26;10027;0;0;0;0;;neznáme
+Stavy;27;10028;0;0;0;0;;neznáme
+Stavy;28;10029;0;0;0;0;Kontakt boostu;manuál
+Stavy;29;10030;0;0;1;0;Boost aktívny (1 = áno, manuál to má naopak);overené
+Stavy;30;10031;0;0;0;0;;neznáme
+Stavy;31;10032;1;1;1;1;;neznáme
+Stavy;32;10033;0;0;0;0;;neznáme
+Stavy;33;10034;0;0;0;0;;neznáme
+Stavy;34;10035;1;1;1;1;;neznáme
+Stavy;35;10036;0;0;0;0;;neznáme
+Stavy;36;10037;0;0;0;0;;neznáme
