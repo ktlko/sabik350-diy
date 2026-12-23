@@ -52,11 +52,11 @@ C1, C2 = 100 nF pri každom snímači. Pull-upy na I²C nepridávať.
 | Ozn. | Ks | Súčiastka | Pozn. |
 |---|---|---|---|
 | S1, S2 | 2 | **Sensirion SDP810-125Pa** (digitálny, prípojky na hadičky) – [SOS electronic](https://www.soselectronic.com/sk-sk/products/sensirion/sdp810-125pa-1-232972) | len ručné spájkovanie, **nie reflow** |
-| C1, C2 | 2 | 100 nF X7R 0805 | |
-| R1 | 1 | 1 kΩ 0805 | DETECT |
-| J1, J2 | 1+1 | v1: JST **B4B-XH-A** + **B3B-XH-A**; v2: dutinková lišta 1×4 a 1×3, 2,54 mm | |
-| káble | 2 | v1: XH 4P–4P a XH 3P–3P, **pin 1 na pin 1** | veľa hotových káblov je prekrížených – over multimetrom |
-| hadičky | | silikónové, k tlakovým hrdlám „1“ a „2“ jednotky | |
+| C1, C2 | 2 | 100 nF X7R 0805 – [SOS electronic](https://www.soselectronic.com/sk-sk/products/yageo/k0805-0-1uf-x7r-50v-10-cc0805krx7r9bb104-1-40466) | alebo zo [sady 0805 R+C v Drotiku](https://www.drotik-elektro.sk/arduino-platforma/1367-ultimate-sada-0805-rezistorov-a-kondenzatorov-3025-700-suciastok-v-puzdre.html) |
+| R1 | 1 | 1 kΩ 0805 – [SOS electronic](https://www.soselectronic.com/sk-sk/products/yageo/r0805-1-1-k-reel-rc0805fr-071kl-1-117323) | DETECT |
+| J1, J2 | 1+1 | v1: JST XH 4-pin + 3-pin, rovný (B4B-XH-A + B3B-XH-A) – Drotik [4-pin](https://www.drotik-elektro.sk/arduino-platforma/75022-jst-xh-2-54-mm-4-pin-konektor-na-dps-rovny.html), [3-pin](https://www.drotik-elektro.sk/arduino-platforma/75021-jst-xh-2-54-mm-3-pin-konektor-na-dps-rovny.html); v2: dutinková lišta 1×4 a 1×3, 2,54 mm | |
+| káble | 2 | v1: XH 4P–4P a XH 3P–3P, **pin 1 na pin 1** – my sme použili tieto z Drotika: [4-pin](https://www.drotik-elektro.sk/arduino-platforma/3179-jst-xh-2-54-mm-4-pin-vodic-samica.html), [3-pin](https://www.drotik-elektro.sk/arduino-platforma/3096-jst-xh-2-54-mm-3-pin-vodic-samica.html) | veľa hotových káblov je prekrížených – over multimetrom |
+| hadičky | | silikónové, k tlakovým hrdlám „1“ a „2“ jednotky – naša má vonkajší priemer cca 5 mm a vnútorný cca 4 mm; najbližšia v Drotiku: [3 × 5 mm](https://www.drotik-elektro.sk/arduino-platforma/121322-silikonova-hadicka-3-x-5-mm-1-meter.html) | musí tesne sedieť na snímači aj na hrdle – over si to |
 
 Prečo 125 Pa: návod Pluggit PluggEasy ASPV (s. 34–36) uvádza na hrdlách 7–77 Pa pri 80–380 m³/h, rozsah 125 Pa stačí a má 4× jemnejšie rozlíšenie ako 500 Pa. Na našej jednotke bol najvyšší tlak pri Booste (222 m³/h) 30 Pa.
 

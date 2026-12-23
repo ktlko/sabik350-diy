@@ -52,11 +52,11 @@ C1, C2 = 100 nF next to each sensor. No extra I²C pull-ups.
 | Ref | Qty | Part | Note |
 |---|---|---|---|
 | S1, S2 | 2 | **Sensirion SDP810-125Pa** (digital, tube ports) – [SOS electronic](https://www.soselectronic.com/sk-sk/products/sensirion/sdp810-125pa-1-232972) | hand-solder only, **no reflow** |
-| C1, C2 | 2 | 100 nF X7R 0805 | |
-| R1 | 1 | 1 kΩ 0805 | DETECT |
-| J1, J2 | 1+1 | v1: JST **B4B-XH-A** + **B3B-XH-A**; v2: 1×4 and 1×3 female header 2.54 mm | |
-| cables | 2 | v1: XH 4P–4P and XH 3P–3P, **pin 1 to pin 1** | many ready-made cables are crossed – check with a meter |
-| tubes | | silicone tube to the unit's pressure taps "1" and "2" | |
+| C1, C2 | 2 | 100 nF X7R 0805 – [SOS electronic](https://www.soselectronic.com/sk-sk/products/yageo/k0805-0-1uf-x7r-50v-10-cc0805krx7r9bb104-1-40466) | or from the [0805 R+C kit at Drotik](https://www.drotik-elektro.sk/arduino-platforma/1367-ultimate-sada-0805-rezistorov-a-kondenzatorov-3025-700-suciastok-v-puzdre.html) |
+| R1 | 1 | 1 kΩ 0805 – [SOS electronic](https://www.soselectronic.com/sk-sk/products/yageo/r0805-1-1-k-reel-rc0805fr-071kl-1-117323) | DETECT |
+| J1, J2 | 1+1 | v1: JST XH 4-pin + 3-pin, straight (B4B-XH-A + B3B-XH-A) – Drotik [4-pin](https://www.drotik-elektro.sk/arduino-platforma/75022-jst-xh-2-54-mm-4-pin-konektor-na-dps-rovny.html), [3-pin](https://www.drotik-elektro.sk/arduino-platforma/75021-jst-xh-2-54-mm-3-pin-konektor-na-dps-rovny.html); v2: 1×4 and 1×3 female header 2.54 mm | |
+| cables | 2 | v1: XH 4P–4P and XH 3P–3P, **pin 1 to pin 1** – we used these from Drotik: [4-pin](https://www.drotik-elektro.sk/arduino-platforma/3179-jst-xh-2-54-mm-4-pin-vodic-samica.html), [3-pin](https://www.drotik-elektro.sk/arduino-platforma/3096-jst-xh-2-54-mm-3-pin-vodic-samica.html) | many ready-made cables are crossed – check with a meter |
+| tubes | | silicone tube to the unit's pressure taps "1" and "2" – ours is approx. 5 mm outer / 4 mm inner diameter; nearest at Drotik: [3 × 5 mm](https://www.drotik-elektro.sk/arduino-platforma/121322-silikonova-hadicka-3-x-5-mm-1-meter.html) | must sit tight on the sensor ports and the taps – check the fit |
 
 Why 125 Pa: the Pluggit PluggEasy ASPV manual (p. 34–36) gives 7–77 Pa at the pressure taps for 80–380 m³/h, so the 125 Pa range is enough and has 4× finer resolution than 500 Pa. On our unit the highest pressure in Boost (222 m³/h) was 30 Pa.
 

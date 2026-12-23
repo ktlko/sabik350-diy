@@ -15,6 +15,8 @@ Odskúšané s ESPHome 2026.x, framework esp-idf, doska `esp32dev`.
 | GPIO4 | DE + RE (smer) |
 | 3V3 / GND | VCC / GND |
 
+Diely, napr.: [ESP32-DevKitC 38pin](https://www.drotik-elektro.sk/arduino-platforma/51547-vyvojova-doska-esp32-devkitc-38pin-micro-usb.html) a [prevodník TTL na RS485 (MAX485)](https://www.drotik-elektro.sk/arduino-platforma/985-prevodnik-ttl-na-rs485.html) (Drotik Elektro). Modul ENS160 + AHT21 pre klon VOC v Drotiku ani v SOS electronic nemajú.
+
 RS485 A/B → svorka **COMM** jednotky (Modbus RTU, svorky D1/D0 – A/B over podľa svojho manuálu). Nastavenie zbernice: **19200 Bd, 8E1, adresa 1** (výrobné nastavenie jednotky).
 
 Na našej jednotke je nástenný ovládač **SPCM** na tej istej svorke COMM odpojený – uvoľnený vodič SPCM raz zhodil celú zbernicu.
