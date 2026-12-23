@@ -17,7 +17,7 @@ Tested with ESPHome 2026.x, framework esp-idf, board `esp32dev`.
 
 Parts, e.g.: [ESP32-DevKitC 38pin](https://www.drotik-elektro.sk/arduino-platforma/51547-vyvojova-doska-esp32-devkitc-38pin-micro-usb.html) and [TTL to RS485 converter (MAX485)](https://www.drotik-elektro.sk/arduino-platforma/985-prevodnik-ttl-na-rs485.html) (Drotik Elektro). ENS160 + AHT21 module for the VOC clone: we used [this one from Allegro](https://allegro.sk/produkt/senzor-cn-int-ens160-aht21-496bcc20-9f4a-4f70-9f79-5c7b54ca1bd0?offerId=19103503066).
 
-RS485 A/B → the unit's **COMM** terminal (Modbus RTU, terminals D1/D0 – check A/B against your manual). Bus settings used: **19200 baud, 8E1, slave address 1** (unit defaults).
+RS485 → the connector that goes to the SPCM wall controller (COM, 12V, D1, D0): **D1 → A, D0 → B**, COM and 12V unconnected. If there is no data, swap A and B – it does no harm. Bus settings used: **19200 baud, 8E1, slave address 1** (unit defaults).
 
 On our unit the wall panel **SPCM** shares the same COMM terminal and is disconnected – a loose SPCM wire once took the whole bus down.
 
